@@ -1,5 +1,4 @@
 export default async function handler(req, res) {
-  // CORS headers
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -25,8 +24,8 @@ export default async function handler(req, res) {
       });
     }
 
-    // නිවැරදි Google Gemini Models (පළමුව gemini-2.5-flash, අසමත් වුවහොත් gemini-2.5-flash-lite)
-    const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+    // Google Gemini 3.5 Models (පළමුව දීර්ඝ විග්‍රහ සඳහා gemini-3.5-flash, ඉන්පසු gemini-3.5-flash-lite)
+    const models = ["gemini-3.5-flash", "gemini-3.5-flash-lite"];
     let lastError = null;
 
     for (const model of models) {
