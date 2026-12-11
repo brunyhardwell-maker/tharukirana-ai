@@ -29,21 +29,6 @@
             border: 1px solid #ffd966;
             box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
         }
-        .divider-glow {
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #ffd966, #ffb347, #ffd966, transparent);
-            opacity: 0.5;
-        }
-        .btn-astro {
-            background: linear-gradient(135deg, #3b3f5c, #252a44);
-            border: 1px solid #ffd966;
-            transition: all 0.2s ease;
-        }
-        .btn-astro:hover {
-            background: linear-gradient(135deg, #4d5478, #2f3555);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
-            transform: translateY(-2px);
-        }
         .btn-primary {
             background: linear-gradient(135deg, #ffd966, #ffb347);
             color: #0f0f1f;
@@ -70,7 +55,6 @@
         .nav-tab:hover { color: #ffd966; }
         .nav-tab.active { color: #ffd966; border-bottom-color: #ffd966; }
         
-        /* Chat UI styles */
         .msg-user { background: linear-gradient(135deg, #2a2f4a, #1b1e33); border: 1px solid #3f4460; }
         .msg-ai { background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,179,71,0.04)); border: 1px solid rgba(255,215,0,0.25); }
         .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd966; animation: blink 1.4s infinite both; }
@@ -95,6 +79,10 @@
         .chat-scroll::-webkit-scrollbar { width: 4px; }
         .chat-scroll::-webkit-scrollbar-thumb { background: #ffd966; border-radius: 10px; }
         .chat-scroll::-webkit-scrollbar-track { background: #1e1e2f; }
+        
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body class="text-gray-100 flex items-center justify-center p-3 md:p-6">
@@ -133,7 +121,7 @@
                 <i class="fas fa-comments mr-1"></i> AI සහායක
             </button>
             <button class="nav-tab px-3 py-2 text-sm font-medium whitespace-nowrap text-gray-400" data-tab="predictions">
-                <i class="fas fa-crystal-ball mr-1"></i> අනාවැකි
+                <i class="fas fa-crystal-ball mr-1"></i> KP අනාවැකි
             </button>
         </div>
 
@@ -149,23 +137,23 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="space-y-1">
                                 <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-user text-xs text-[#ffd966]"></i> සම්පූර්ණ නම</label>
-                                <input type="text" id="inpName" placeholder="ඔබේ නම" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm" value="කසුන් කල්හාර">
+                                <input type="text" id="inpName" placeholder="ඔබේ නම" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
                             </div>
                             <div class="space-y-1">
                                 <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-calendar-day text-xs text-[#ffd966]"></i> උපන් දිනය</label>
-                                <input type="date" id="inpDate" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm" value="1995-06-15">
+                                <input type="date" id="inpDate" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
                             </div>
                             <div class="space-y-1">
                                 <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-clock text-xs text-[#ffd966]"></i> උපන් වේලාව</label>
-                                <input type="time" id="inpTime" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm" value="14:30">
+                                <input type="time" id="inpTime" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
                             </div>
                             <div class="space-y-1">
                                 <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-map-pin text-xs text-[#ffd966]"></i> උපන් ස්ථානය</label>
-                                <input type="text" id="inpPlace" placeholder="නගරය" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm" value="කොළඹ, ශ්‍රී ලංකාව">
+                                <input type="text" id="inpPlace" placeholder="නගරය" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 mt-5">
-                            <button onclick="goToChat()" class="btn-primary px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <button onclick="generateAnalysis()" class="btn-primary px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
                                 <i class="fas fa-magic"></i> AI විශ්ලේෂණය ලබාගන්න
                             </button>
                         </div>
@@ -192,7 +180,7 @@
                     <div class="bg-gradient-to-br from-[#1a1e36] to-[#121628] rounded-2xl p-5 border border-[#ffd966]/30 shadow-lg">
                         <h2 class="text-lg font-bold text-white mb-2">ඔබගේ ලග්නය</h2>
                         <p class="text-sm text-gray-300 mb-4">ඔබ ලබා දී ඇති තොරතුරු අනුව ඔබගේ ප්‍රධාන ලග්නය <span class="text-[#ffd966] font-bold">කන්‍යා</span> වේ. ලග්නාධිපති බුධ බලවත් බැවින් බුද්ධිමය කටයුතු සාර්ථක වේ.</p>
-                        <button onclick="goToChat()" class="text-xs bg-[#ffd966] text-black px-4 py-2 rounded-lg font-bold">AI සහායක සමඟ කතා කරන්න</button>
+                        <button onclick="goToChat()" class="text-xs bg-[#ffd966] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#ffb347] transition">AI සහායක සමඟ කතා කරන්න</button>
                     </div>
                 </div>
             </div>
@@ -240,7 +228,6 @@
         <div id="tab-predictions" class="tab-content hidden fade-in">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 
-                <!-- KP Prediction Card 1 -->
                 <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
                     <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3">
                         <i class="fas fa-briefcase text-[#ffd966]"></i>
@@ -250,7 +237,6 @@
                     <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 7.5/10</span></div>
                 </div>
 
-                <!-- KP Prediction Card 2 -->
                 <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
                     <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3">
                         <i class="fas fa-coins text-[#ffd966]"></i>
@@ -260,7 +246,6 @@
                     <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 8.2/10</span></div>
                 </div>
 
-                <!-- KP Prediction Card 3 -->
                 <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
                     <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3">
                         <i class="fas fa-heart text-[#ffd966]"></i>
@@ -270,7 +255,6 @@
                     <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 9.0/10</span></div>
                 </div>
 
-                <!-- KP Prediction Card 4 -->
                 <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
                     <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3">
                         <i class="fas fa-heartbeat text-[#ffd966]"></i>
@@ -280,7 +264,6 @@
                     <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 5.5/10</span></div>
                 </div>
 
-                <!-- KP Prediction Card 5 -->
                 <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
                     <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3">
                         <i class="fas fa-plane text-[#ffd966]"></i>
@@ -290,7 +273,6 @@
                     <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 8.8/10</span></div>
                 </div>
 
-                <!-- KP Prediction Card 6 -->
                 <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
                     <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3">
                         <i class="fas fa-home text-[#ffd966]"></i>
@@ -352,7 +334,7 @@
         function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
         function fmt(t){
             return escapeHtml(t)
-                .replace(/\*\*(.+?)\*\*/g,'<span class="gold font-semibold text-[#ffd966]">$1</span>')
+                .replace(/\*\*(.+?)\*\*/g,'<span class="text-[#ffd966] font-semibold">$1</span>')
                 .replace(/`([^`]+)`/g,'<code class="bg-black/40 px-1 rounded text-xs">$1</code>')
                 .replace(/\n/g,'<br>');
         }
@@ -399,16 +381,38 @@
 
         function clearChat(){ history=[]; renderWelcome(); }
 
-        async function sendMessage(){
+        // ===== Send to Backend =====
+        async function sendMessage(textOverride = null){
             if (isLoading) return;
             const input = document.getElementById('userInput');
-            const text = input.value.trim();
+            const text = textOverride || input.value.trim();
             if (!text) return;
 
             appendMessage('user', text);
             history.push({ role:'user', text });
-            input.value=''; input.style.height='auto';
+            if(!textOverride) {
+                input.value=''; input.style.height='auto';
+            }
 
             isLoading=true;
             const btn = document.getElementById('sendBtn');
-            btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin
+            btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
+            showTyping();
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ messages: history })
+                });
+                const data = await res.json();
+                hideTyping();
+                if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+                appendMessage('model', data.reply);
+                history.push({ role:'model', text: data.reply });
+            } catch (err) {
+                hideTyping();
+                appendMessage('model', '❌ දෝෂයක්: ' + err.message + '\n\nනැවත උත්සාහ කරන්න.');
+            } finally {
+                isLoading=false;
+                btn
