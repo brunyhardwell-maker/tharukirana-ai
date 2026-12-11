@@ -30,11 +30,10 @@
       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-bold text-xl">☸</div>
       <div>
         <h1 id="appTitle" class="serif-si text-xl font-bold text-amber-400">නැකැත් මඬල AI</h1>
-        <p id="appSubtitle" class="text-xs text-slate-400">වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති (KP 249 Sub-Lords) • යෝග, අපල හා AI පලාපල</p>
+        <p id="appSubtitle" class="text-xs text-slate-400">වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති (KP 249 Sub-Lords) • පොරොන්දම් හා AI පලාපල</p>
       </div>
     </div>
     <div class="flex items-center gap-2 text-xs">
-      <!-- Language Switcher -->
       <div class="flex rounded-lg bg-slate-950 border border-amber-500/40 p-0.5">
         <button type="button" id="langBtnSi" onclick="setLanguage('si')" class="px-2.5 py-1 rounded-md font-bold bg-amber-500 text-slate-950 cursor-pointer">සිංහල</button>
         <button type="button" id="langBtnTa" onclick="setLanguage('ta')" class="px-2.5 py-1 rounded-md font-bold text-slate-300 hover:text-white cursor-pointer">தமிழ்</button>
@@ -48,7 +47,7 @@
 <main class="max-w-7xl mx-auto w-full px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
   <aside class="lg:col-span-4 space-y-4 no-print">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-      <h2 id="lblFormTitle" class="serif-si text-base font-bold text-amber-400 mb-3">📜 ජන්ම දත්ත ඇතුළත් කරන්න</h2>
+      <h2 id="lblFormTitle" class="serif-si text-base font-bold text-amber-400 mb-3">📜 ජන්ම දත්ත ඇතුළත් කරන්න (1 වන පුද්ගලයා)</h2>
       <div class="space-y-3 text-sm">
         <div>
           <label id="lblName" class="block text-xs text-slate-400 mb-1">නම</label>
@@ -165,7 +164,8 @@
     <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl no-print">
       <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 scrollbar-thin">
         <button type="button" id="tBtnChat" data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 දීර්ඝ AI පලාපල සංවාදය</button>
-        <button type="button" id="tBtnYogas" data-tab="yogas-apala" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">🔮 යෝග ඵල හා අපල පරීක්ෂාව</button>
+        <button type="button" id="tBtnPorondam" data-tab="porondam" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-pink-300 whitespace-nowrap">💑 පොරොන්දම් ගැළපීම</button>
+        <button type="button" id="tBtnYogas" data-tab="yogas-apala" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">🔮 යෝග හා අපල</button>
         <button type="button" id="tBtnKP" data-tab="kp-tables" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">📐 KP 249 Sub-Lords</button>
         <button type="button" id="tBtnSig" data-tab="kp-significators" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">🎯 ABCD නිවේදක</button>
         <button type="button" id="tBtnSav" data-tab="shadbala-sav" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">📊 ෂඩ්බල / SAV</button>
@@ -192,7 +192,67 @@
         </div>
       </div>
 
-      <!-- TAB 2: Detailed Yogas & Apala Analysis -->
+      <!-- TAB 2: Porondam Matching & AI Predictions -->
+      <div id="tab-porondam" class="tab-content hidden p-4 space-y-4">
+        <div class="bg-slate-950 border border-pink-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 id="lblPorTitle" class="serif-si text-base font-bold text-pink-400">💑 විසි පොරොන්දම් සහ AI විවාහ අනාවැකි</h3>
+              <p id="lblPorSub" class="text-xs text-slate-400">පළමු පුද්ගලයා වම් පස ඇතුළත් කළ ජන්මියා වන අතර, දෙවන පුද්ගලයාගේ දත්ත පහතින් ඇතුළත් කරන්න.</p>
+            </div>
+            <span id="porPerson1Badge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <div>
+              <label id="lblP2Name" class="block text-slate-400 mb-1">සහකරුගේ නම</label>
+              <input type="text" id="p2Name" value="සහකරු" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-100">
+            </div>
+            <div>
+              <label id="lblP2Dob" class="block text-slate-400 mb-1">උපන් දිනය</label>
+              <input type="date" id="p2Date" value="1992-05-05" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-100">
+            </div>
+            <div>
+              <label id="lblP2Tob" class="block text-slate-400 mb-1">උපන් වේලාව</label>
+              <input type="time" id="p2Time" step="1" value="08:30:00" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-100">
+            </div>
+            <div>
+              <label id="lblP2City" class="block text-slate-400 mb-1">උපන් නගරය</label>
+              <select id="p2City" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+                <option value="6.9271,79.8612,5.5,Colombo">කොළඹ / கொழும்பு</option>
+                <option value="7.2906,80.6337,5.5,Kandy">මහනුවර / கண்டி</option>
+                <option value="7.4863,80.3623,5.5,Kurunegala" selected>කුරුණෑගල / குருநாகல்</option>
+                <option value="6.0535,80.2210,5.5,Galle">ගාල්ල / காலி</option>
+                <option value="5.9549,80.5550,5.5,Matara">මාතර / மாத்தறை</option>
+                <option value="9.6615,80.0255,5.5,Jaffna">යාපනය / யாழ்ப்பாணம்</option>
+                <option value="8.5874,81.2152,5.5,Trincomalee">ත්‍රිකුණාමලය / திருகோணமலை</option>
+                <option value="7.7170,81.7000,5.5,Batticaloa">මඩකලපුව / மட்டக்களப்பு</option>
+                <option value="8.3114,80.4037,5.5,Anuradhapura">අනුරාධපුරය / அனுராதபுரம்</option>
+                <option value="-36.8485,174.7633,12.0,Auckland">ඕක්ලන්ඩ් / ஆக்லாந்து</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="btnCalcPorondam" onclick="calculatePorondam()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-bold text-xs shadow cursor-pointer">💑 විසි පොරොන්දම් පරීක්ෂා කරන්න</button>
+            <button type="button" id="btnAskPorondamAI" onclick="askPorondamAIPrediction()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-xs shadow cursor-pointer">🔮 AI විවාහ අනාවැකි හා ගැඹුරු විග්‍රහය</button>
+          </div>
+        </div>
+
+        <div id="porondamResultArea" class="hidden space-y-4">
+          <div id="porondamSummaryBox" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr id="porondamTableHead"></tr>
+              </thead>
+              <tbody id="porondamTableBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Detailed Yogas & Apala Analysis -->
       <div id="tab-yogas-apala" class="tab-content hidden p-4 space-y-5">
         <div>
           <div class="flex items-center justify-between mb-2.5">
@@ -207,7 +267,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: KP 249 Sub-Lords -->
+      <!-- TAB 4: KP 249 Sub-Lords -->
       <div id="tab-kp-tables" class="tab-content hidden p-4 space-y-5">
         <div class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full text-xs text-left">
@@ -227,7 +287,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: ABCD Significators -->
+      <!-- TAB 5: ABCD Significators -->
       <div id="tab-kp-significators" class="tab-content hidden p-4">
         <div class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full text-xs text-left">
@@ -239,7 +299,7 @@
         </div>
       </div>
 
-      <!-- TAB 5: Shadbala / SAV -->
+      <!-- TAB 6: Shadbala / SAV -->
       <div id="tab-shadbala-sav" class="tab-content hidden p-4 space-y-5">
         <div>
           <h3 id="lblSavTitle" class="serif-si text-sm font-bold text-amber-400 mb-2">📊 සර්වාෂ්ටකවර්ග භාව ලකුණු (SAV)</h3>
@@ -251,7 +311,7 @@
         </div>
       </div>
 
-      <!-- TAB 6: Dasha Tree -->
+      <!-- TAB 7: Dasha Tree -->
       <div id="tab-dasha-tree" class="tab-content hidden p-4 space-y-3">
         <div id="currentDashaBanner" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold"></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -275,15 +335,17 @@
 
 <script>
 let LANG = "si";
+let PORONDAM_STATE = null;
 
 const I18N = {
   si: {
     appTitle: "නැකැත් මඬල AI",
-    appSubtitle: "වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති (KP 249 Sub-Lords) • යෝග, අපල හා AI පලාපල",
+    appSubtitle: "වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති (KP 249 Sub-Lords) • පොරොන්දම් හා AI පලාපල",
     printBtn: "🖨️ මුද්‍රණය",
-    lblFormTitle: "📜 ජන්ම දත්ත ඇතුළත් කරන්න",
+    lblFormTitle: "📜 ජන්ම දත්ත (1 වන පුද්ගලයා)",
     lblName: "නම",
     defaultName: "ජන්මියා",
+    defaultP2Name: "සහකරු",
     lblDob: "උපන් දිනය",
     lblTob: "උපන් වේලාව",
     lblCity: "උපන් නගරය",
@@ -299,7 +361,8 @@ const I18N = {
     lblMiniPlanets: "🪐 ග්‍රහ ස්ඵුට සාරාංශය",
     lblMiniYogas: "🔮 යෝග හා වත්මන් අපල තත්ත්වය",
     tBtnChat: "💬 දීර්ඝ AI පලාපල සංවාදය",
-    tBtnYogas: "🔮 යෝග ඵල හා අපල පරීක්ෂාව",
+    tBtnPorondam: "💑 පොරොන්දම් ගැළපීම",
+    tBtnYogas: "🔮 යෝග හා අපල",
     tBtnKP: "📐 KP 249 Sub-Lords",
     tBtnSig: "🎯 ABCD නිවේදක",
     tBtnSav: "📊 ෂඩ්බල / SAV",
@@ -310,6 +373,15 @@ const I18N = {
     btnResetChat: "🔄 නව සංවාදයක්",
     chatPlaceholder: "ඔබේ ප්‍රශ්නය සිංහලෙන් ලියන්න...",
     btnSend: "අසන්න ➤",
+    lblPorTitle: "💑 විසි පොරොන්දම් සහ AI විවාහ අනාවැකි",
+    lblPorSub: "පළමු පුද්ගලයා වම් පස ඇතුළත් කළ ජන්මියා වන අතර, දෙවන පුද්ගලයාගේ දත්ත පහතින් ඇතුළත් කරන්න.",
+    lblP2Name: "සහකරුගේ නම",
+    lblP2Dob: "උපන් දිනය",
+    lblP2Tob: "උපන් වේලාව",
+    lblP2City: "උපන් නගරය",
+    btnCalcPorondam: "💑 විසි පොරොන්දම් පරීක්ෂා කරන්න",
+    btnAskPorondamAI: "🔮 AI විවාහ අනාවැකි හා ගැඹුරු විග්‍රහය",
+    porHeads: ["පොරොන්දම", "1 වන පුද්ගලයා", "2 වන පුද්ගලයා", "තත්ත්වය", "ලකුණු"],
     lblApalaTitle: "🛡️ වත්මන් ග්‍රහ අපල හා ගෝචර පරීක්ෂාව",
     lblYogaTitle: "✨ ජන්ම පත්‍රයේ යෙදී ඇති විශේෂ ග්‍රහ යෝග සහ ඒවායේ ඵල",
     lblSavTitle: "📊 සර්වාෂ්ටකවර්ග භාව ලකුණු (SAV)",
@@ -349,11 +421,12 @@ const I18N = {
   },
   ta: {
     appTitle: "நட்சத்திர மண்டலம் AI",
-    appSubtitle: "வேத ஜோதிடம் • கிருஷ்ணமூர்த்தி பத்ததி (KP 249 Sub-Lords) • யோகங்கள், தோஷங்கள் & AI பலன்கள்",
+    appSubtitle: "வேத ஜோதிடம் • கிருஷ்ணமூர்த்தி (KP 249 Sub-Lords) • திருமணப் பொருத்தம் & AI பலன்கள்",
     printBtn: "🖨️ அச்சிடுக",
-    lblFormTitle: "📜 பிறப்பு விவரங்களை உள்ளிடவும்",
+    lblFormTitle: "📜 பிறப்பு விவரங்கள் (1-வது நபர்)",
     lblName: "பெயர்",
     defaultName: "ஜாதகர்",
+    defaultP2Name: "துணைவர்",
     lblDob: "பிறந்த தேதி",
     lblTob: "பிறந்த நேரம்",
     lblCity: "பிறந்த ஊர்",
@@ -361,7 +434,7 @@ const I18N = {
     lblHist: "1996-2006 நேரம்",
     btnCalc: "✨ ஜாதகம், யோகங்கள் & தோஷங்களைக் கணக்கிடு",
     lblPanchanga: "🌙 பிறப்பு பஞ்சாங்கம்",
-    lblRuling: "⚡ KP ஆளும் கிரகங்கள் (Ruling Planets)",
+    lblRuling: "⚡ KP ஆளும் கிரகங்கள்",
     cBtnD1: "D1 ராசி",
     cBtnD9: "D9 நவாம்சம்",
     cBtnKP: "KP பாவம்",
@@ -369,7 +442,8 @@ const I18N = {
     lblMiniPlanets: "🪐 கிரக நிலை சுருக்கம்",
     lblMiniYogas: "🔮 யோகங்கள் & தற்போதைய கோச்சார பலன்",
     tBtnChat: "💬 விரிவான AI ஜோதிட உரையாடல்",
-    tBtnYogas: "🔮 யோக பலன்கள் & தோஷ பரிகாரங்கள்",
+    tBtnPorondam: "💑 திருமணப் பொருத்தம்",
+    tBtnYogas: "🔮 யோகம் & தோஷம்",
     tBtnKP: "📐 KP 249 Sub-Lords",
     tBtnSig: "🎯 ABCD காரக கிரகங்கள்",
     tBtnSav: "📊 ஷட்பலம் / SAV",
@@ -380,6 +454,15 @@ const I18N = {
     btnResetChat: "🔄 புதிய உரையாடல்",
     chatPlaceholder: "உங்கள் கேள்வியைத் தமிழில் கேளுங்கள்...",
     btnSend: "கேளுங்கள் ➤",
+    lblPorTitle: "💑 20 திருமணப் பொருத்தங்கள் & AI திருமண கணிப்புகள்",
+    lblPorSub: "முதல் நபர் இடதுபுறம் உள்ள ஜாதகர்; இரண்டாவது நபரின் பிறப்பு விவரங்களை கீழே உள்ளிடவும்.",
+    lblP2Name: "துணைவரின் பெயர்",
+    lblP2Dob: "பிறந்த தேதி",
+    lblP2Tob: "பிறந்த நேரம்",
+    lblP2City: "பிறந்த ஊர்",
+    btnCalcPorondam: "💑 20 பொருத்தங்களைக் கணக்கிடு",
+    btnAskPorondamAI: "🔮 AI திருமண கணிப்புகள் & ஆழமான ஆய்வு",
+    porHeads: ["பொருத்தம்", "1-வது நபர்", "2-வது நபர்", "நிலை", "மதிப்பெண்"],
     lblApalaTitle: "🛡️ தற்போதைய கிரக தோஷங்கள் & கோச்சார ஆய்வு (2026)",
     lblYogaTitle: "✨ ஜாதகத்தில் அமைந்துள்ள சிறப்பு யோகங்களும் பலன்களும்",
     lblSavTitle: "📊 சர்வாஷ்டகவர்க்க பாவ பரல்கள் (SAV)",
@@ -444,6 +527,18 @@ const WEEKDAYS_MAP = {
   ta: ["ஞாயிறு (சூரியன்)", "திங்கள் (சந்திரன்)", "செவ்வாய் (செவ்வாய்)", "புதன் (புதன்)", "வியாழன் (குரு)", "வெள்ளி (சுக்கிரன்)", "சனி (சனி)"]
 };
 
+// Traditional 27 Nakshatra Attributes for Porondam
+const NAK_GANA = [0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0]; // 0=Deva, 1=Manushya, 2=Rakshasa
+const NAK_YONI = [0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1]; // 14 Yonis
+const NAK_RAJJU = [0,1,2,3,4,3,2,1,0,0,1,2,3,4,3,2,1,0,0,1,2,3,4,3,2,1,0]; // 0=Pada,1=Kati,2=Nabhi,3=Kantha,4=Shira
+const NAK_NADI = [0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2]; // 0=Adi, 1=Madhya, 2=Antya
+const NAK_VRIKSHA = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]; // Milk vs Non-milk: milk=[2,4,6,7,9,10,11,12,16,17,20,21]
+const MILK_TREES = [2,4,6,7,9,10,11,12,16,17,20,21];
+const NAK_PAKSHI = [0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4]; // 0=Bherunda,1=Pingala,2=Kaka,3=Kukkuta,4=Mayura
+const NAK_BHUTA = [0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4]; // 0=Prithvi,1=Ap,2=Tejas,3=Vayu,4=Akasha
+const NAK_GOTRA = [0,1,2,3,4,5,6,0,1,2,3,4,5,6,0,1,2,3,4,5,6,0,1,2,3,4,5]; // 7 Rishis
+const VEDHA_PAIRS = [[0,17],[1,16],[2,15],[3,14],[4,22],[5,21],[6,20],[7,19],[8,18],[9,26],[10,25],[11,24],[12,23]];
+
 const RASI_LORDS = ["කුජ", "ශුක්‍ර", "බුධ", "චන්ද්‍ර", "රවි", "බුධ", "ශුක්‍ර", "කුජ", "ගුරු", "ශනි", "ශනි", "ගුරු"];
 const DASHA_LORDS = ["කේතු", "ශුක්‍ර", "රවි", "චන්ද්‍ර", "කුජ", "රාහු", "ගුරු", "ශනි", "බුධ"];
 const DASHA_YEARS = { "කේතු": 7, "ශුක්‍ර": 20, "රවි": 6, "චන්ද්‍ර": 10, "කුජ": 7, "රාහු": 18, "ගුරු": 16, "ශනි": 19, "බුධ": 17 };
@@ -461,6 +556,7 @@ function tHouse(idx0) { return HOUSE_MAP[LANG][idx0]; }
 
 function setLanguage(lang) {
   const prevDefault = I18N[LANG].defaultName;
+  const prevP2Default = I18N[LANG].defaultP2Name;
   LANG = lang;
   document.documentElement.lang = lang;
 
@@ -472,14 +568,15 @@ function setLanguage(lang) {
     : "px-2.5 py-1 rounded-md font-bold text-slate-300 hover:text-white cursor-pointer";
 
   const T = I18N[LANG];
-  const ids = ["appTitle", "appSubtitle", "printBtn", "lblFormTitle", "lblName", "lblDob", "lblTob", "lblCity", "lblAyan", "lblHist", "btnCalc", "lblPanchanga", "lblRuling", "cBtnD1", "cBtnD9", "cBtnKP", "cBtnD10", "lblMiniPlanets", "lblMiniYogas", "tBtnChat", "tBtnYogas", "tBtnKP", "tBtnSig", "tBtnSav", "tBtnDasha", "lblChatHeader", "lblChatSub", "btnFullReport", "btnResetChat", "btnSend", "lblApalaTitle", "lblYogaTitle", "lblSavTitle", "lblShadTitle", "lblMdCol", "lblBhCol", "lblPrCol"];
+  const ids = ["appTitle", "appSubtitle", "printBtn", "lblFormTitle", "lblName", "lblDob", "lblTob", "lblCity", "lblAyan", "lblHist", "btnCalc", "lblPanchanga", "lblRuling", "cBtnD1", "cBtnD9", "cBtnKP", "cBtnD10", "lblMiniPlanets", "lblMiniYogas", "tBtnChat", "tBtnPorondam", "tBtnYogas", "tBtnKP", "tBtnSig", "tBtnSav", "tBtnDasha", "lblChatHeader", "lblChatSub", "btnFullReport", "btnResetChat", "btnSend", "lblPorTitle", "lblPorSub", "lblP2Name", "lblP2Dob", "lblP2Tob", "lblP2City", "btnCalcPorondam", "btnAskPorondamAI", "lblApalaTitle", "lblYogaTitle", "lblSavTitle", "lblShadTitle", "lblMdCol", "lblBhCol", "lblPrCol"];
   ids.forEach(id => { const el = document.getElementById(id); if (el && T[id]) el.textContent = T[id]; });
 
   document.getElementById("chatInput").placeholder = T.chatPlaceholder;
   const nameInput = document.getElementById("personName");
-  if (nameInput.value.trim() === prevDefault || !nameInput.value.trim()) {
-    nameInput.value = T.defaultName;
-  }
+  if (nameInput.value.trim() === prevDefault || !nameInput.value.trim()) nameInput.value = T.defaultName;
+
+  const p2Input = document.getElementById("p2Name");
+  if (p2Input.value.trim() === prevP2Default || !p2Input.value.trim()) p2Input.value = T.defaultP2Name;
 
   document.getElementById("quickPromptsBar").innerHTML = T.quickPrompts.map((qp, idx) =>
     `<button type="button" onclick="askQuick(I18N[LANG].quickPrompts[${idx}].q)" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-200 hover:bg-amber-500/20 cursor-pointer">${qp.label}</button>`
@@ -488,6 +585,7 @@ function setLanguage(lang) {
   document.getElementById("kpPlanetHead").innerHTML = T.planetHeads.map(h => `<th class="p-2.5">${h}</th>`).join("");
   document.getElementById("kpCuspHead").innerHTML = T.cuspHeads.map(h => `<th class="p-2.5">${h}</th>`).join("");
   document.getElementById("kpSigHead").innerHTML = T.sigHeads.map(h => `<th class="p-2.5">${h}</th>`).join("");
+  document.getElementById("porondamTableHead").innerHTML = T.porHeads.map(h => `<th class="p-2.5">${h}</th>`).join("");
 
   if (APP_STATE) {
     APP_STATE.name = nameInput.value.trim() || T.defaultName;
@@ -495,6 +593,7 @@ function setLanguage(lang) {
     APP_STATE.yogas = yogas;
     APP_STATE.apalas = apalas;
     renderAllUI();
+    if (PORONDAM_STATE) calculatePorondam();
   }
 }
 
@@ -618,6 +717,28 @@ function getKPHouseNumber(pLon, cusps) {
   return 1;
 }
 
+function computeChartSnapshot(name, dateStr, timeStr, lat, lon, baseTz, cityName, ayanType, histMode) {
+  const effTz = getEffectiveTimezone(dateStr, baseTz, histMode);
+  const [yr, mo, dy] = dateStr.split("-").map(Number);
+  const tp = timeStr.split(":").map(Number);
+  const hrUT = tp[0] + (tp[1] || 0) / 60 + (tp[2] || 0) / 3600 - effTz;
+
+  const jd = getJulianDay(yr, mo, dy, hrUT);
+  const ayanamsa = getAyanamsa(jd, ayanType);
+  const tropPlanets = computeTropicalPlanets(jd);
+  const cusps = computePlacidusCusps(jd, lat, lon, ayanamsa);
+
+  const planetsData = {};
+  Object.keys(tropPlanets).forEach(p => {
+    const kp = getKPDetails(norm360(tropPlanets[p] - ayanamsa));
+    kp.kpHouse = getKPHouseNumber(kp.lon, cusps);
+    planetsData[p] = kp;
+  });
+  const lagnaKP = getKPDetails(cusps[0]);
+  const cuspsData = cusps.map((cLon, idx) => ({ house: idx + 1, ...getKPDetails(cLon) }));
+  return { name, dateStr, timeStr, cityName, effTz, ayanType, ayanamsa, planetsData, lagnaKP, cuspsData, yr, mo, dy, hrUT };
+}
+
 function analyzeYogasAndApala(planetsData, lagnaKP, cuspsData, currentDasha) {
   const yogas = [];
   const apalas = [];
@@ -655,7 +776,7 @@ function analyzeYogasAndApala(planetsData, lagnaKP, cuspsData, currentDasha) {
     "බුධ": isTa ? ["பத்ர பஞ்ச மகா புருஷ யோகம்", "உயர்ந்த புத்திக்கூர்மை, வியாபார ஞானம், தகவல் தொடர்பு திறன் மற்றும் தன லாபம் உண்டாகும்."] : ["භද්‍ර පංච මහා පුරුෂ යෝගය", "උසස් බුද්ධිය, ව්‍යාපාරික ඥානය, සන්නිවේදන කුසලතාව සහ ධන ලාභ හිමි කර දේ."],
     "ගුරු": isTa ? ["ஹம்ச பஞ்ச மகா புருஷ யோகம்", "தர்ம சிந்தனை, ஞானம், கௌரவமான பதவிகள் மற்றும் மகிழ்ச்சியான வாழ்க்கை அமையும்."] : ["හංස පංච මහා පුරුෂ යෝගය", "ධාර්මික බව, ප්‍රඥාව, ගෞරවනීය තනතුරු සහ සැපවත් ජීවිතයක් උදා කර දේ."],
     "ශුක්‍ර": isTa ? ["மாளவ்ய பஞ்ச மகா புருஷ யோகம்", "கலைத்திறன், சுகபோக வாழ்க்கை, வீடு/வாகன யோகம் மற்றும் இனிய இல்லற வாழ்க்கை கிடைக்கும்."] : ["මාලව්‍ය පංච මහා පුරුෂ යෝගය", "කලාත්මක හැකියාව, සුඛෝපභෝගී දිවිය, වාහන/නිවාස ලාභ සහ ප්‍රීතිමත් විවාහ දිවියක් ගෙන දේ."],
-    "ශනි": isTa ? ["சச பஞ்ச மகா புருஷ யோகம்", "கடின உழைப்பால் உயர்ந்த பதவிகள், பணியாளர்களை நிர்வகிக்கும் திறன் மற்றும் நிலையான வளர்ச்சி கிடைக்கும்."] : ["ශශ පංච මහා පුරුෂ යෝගය", "දැඩි කැපවීමෙන් ඉහළම තනතුරු වලට යාම, සේවක පිරිස් පාලනය සහ ස්ථාවර දියුණුව ලබා දේ."]
+    "ශනි": isTa ? ["சச பஞ்ச மகா புருஷ யோகம்", "கடின உழைப்பால் உயர்ந்த பதவிகள், பணியாளர்களை நிர்வகிக்கும் திறன் மற்றும் நிலையான வளர்ச்சி கிடைக்கும்."] : ["ශශ පංච මහා පුරුෂ යோගය", "දැඩි කැපවීමෙන් ඉහළම තනතුරු වලට යාම, සේවක පිරිස් පාලනය සහ ස්ථාවර දියුණුව ලබා දේ."]
   };
   Object.keys(mpNames).forEach(p => {
     const hFromLagna = ((planetsData[p].rasiIdx - lagR + 12) % 12) + 1;
@@ -748,25 +869,8 @@ function calculateAll() {
     lat = parseFloat(p[0]); lon = parseFloat(p[1]); baseTz = parseFloat(p[2]); cityName = p[3];
   }
 
-  const effTz = getEffectiveTimezone(dateStr, baseTz, histMode);
-  const [yr, mo, dy] = dateStr.split("-").map(Number);
-  const tp = timeStr.split(":").map(Number);
-  const hrUT = tp[0] + (tp[1] || 0) / 60 + (tp[2] || 0) / 3600 - effTz;
-
-  const jd = getJulianDay(yr, mo, dy, hrUT);
-  const ayanamsa = getAyanamsa(jd, ayanType);
-  const tropPlanets = computeTropicalPlanets(jd);
-  const cusps = computePlacidusCusps(jd, lat, lon, ayanamsa);
-
-  const planetsData = {};
-  Object.keys(tropPlanets).forEach(p => {
-    const kp = getKPDetails(norm360(tropPlanets[p] - ayanamsa));
-    kp.kpHouse = getKPHouseNumber(kp.lon, cusps);
-    planetsData[p] = kp;
-  });
-
-  const lagnaKP = getKPDetails(cusps[0]);
-  const cuspsData = cusps.map((cLon, idx) => ({ house: idx + 1, ...getKPDetails(cLon) }));
+  const snap = computeChartSnapshot(name, dateStr, timeStr, lat, lon, baseTz, cityName, ayanType, histMode);
+  const { planetsData, lagnaKP, cuspsData, effTz, ayanamsa, yr, mo, dy, hrUT } = snap;
 
   const significators = [];
   for (let h = 1; h <= 12; h++) {
@@ -824,7 +928,6 @@ function calculateAll() {
 
   const tithiNum = Math.floor(norm360(moonKP.lon - planetsData["රවි"].lon) / 12) + 1;
   const weekdayIdx = birthDateUTC.getUTCDay();
-
   const { yogas, apalas } = analyzeYogasAndApala(planetsData, lagnaKP, cuspsData, currentDasha);
 
   APP_STATE = {
@@ -835,6 +938,174 @@ function calculateAll() {
   renderAllUI();
 }
 
+// ==================== 20 PORONDAM CALCULATION ====================
+function calculatePorondam() {
+  if (!APP_STATE) return;
+  const T = I18N[LANG];
+  const isTa = LANG === "ta";
+
+  const p2Name = document.getElementById("p2Name").value.trim() || T.defaultP2Name;
+  const p2Date = document.getElementById("p2Date").value;
+  const p2Time = document.getElementById("p2Time").value || "12:00:00";
+  const p2CityParts = document.getElementById("p2City").value.split(",");
+  const ayanType = document.getElementById("ayanamsaType").value;
+  const histMode = document.getElementById("slHistoricalTz").value;
+
+  const p2Snap = computeChartSnapshot(
+    p2Name, p2Date, p2Time,
+    parseFloat(p2CityParts[0]), parseFloat(p2CityParts[1]), parseFloat(p2CityParts[2]), p2CityParts[3],
+    ayanType, histMode
+  );
+
+  const m1 = APP_STATE.planetsData["චන්ද්‍ර"];
+  const m2 = p2Snap.planetsData["චන්ද්‍ර"];
+  const n1 = m1.nakIdx, n2 = m2.nakIdx;
+  const r1 = m1.rasiIdx, r2 = m2.rasiIdx;
+
+  const countN = ((n2 - n1 + 27) % 27) + 1;
+  const countR = ((r2 - r1 + 12) % 12) + 1;
+
+  const goodText = isTa ? "சுபம் (பொருத்தம்)" : "සුබයි (ගැළපේ)";
+  const midText = isTa ? "மத்திமம்" : "මධ්‍යස්ථයි";
+  const badText = isTa ? "அசுபம் (தோஷம்)" : "අසුබයි (නොගැළපේ)";
+
+  const ganaNames = isTa ? ["தேவ", "மனித", "ராட்சச"] : ["දේව", "මනුෂ්‍ය", "රාක්ෂ"];
+  const rajjuNames = isTa ? ["பாத ரஜ்ஜு", "கடி ரஜ்ஜு", "நாபி ரஜ்ஜு", "கண்ட ரஜ்ஜு", "சிரோ ரஜ்ஜு"] : ["පාද රජ්ජු", "කටි රජ්ජු", "නාභි රජ්ජු", "කණ්ඨ රජ්ජු", "ශිරෝ රජ්ජු"];
+  const nadiNames = isTa ? ["ஆதி நாடி", "மத்திய நாடி", "அந்திய நாடி"] : ["ආදි නාඩි", "මධ්‍ය නාඩි", "අන්ත්‍ය නාඩි"];
+  const pakshiNames = isTa ? ["பேருண்டம்", "பிங்களம்", "காகம்", "குக்குடம்", "மயூரம்"] : ["භේරුණ්ඩ", "පිංගල", "කාක", "කුක්කුට", "මයුර"];
+  const bhutaNames = isTa ? ["பிருத்வி", "அப்பு", "தேயு", "வாயு", "ஆகாயம்"] : ["පෘථිවි", "ආපෝ", "තේජෝ", "වායෝ", "ආකාශ"];
+
+  const g1 = NAK_GANA[n1], g2 = NAK_GANA[n2];
+  const ganaMatch = g1 === g2 ? 1 : ((g1 === 0 && g2 === 1) || (g1 === 1 && g2 === 0)) ? 0.5 : 0;
+
+  const isVedha = VEDHA_PAIRS.some(([a, b]) => (n1 === a && n2 === b) || (n1 === b && n2 === a));
+  const rajjuMatch = NAK_RAJJU[n1] !== NAK_RAJJU[n2] ? 1 : 0;
+  const nadiMatch = NAK_NADI[n1] !== NAK_NADI[n2] ? 1 : 0;
+  const rasiLordMatch = RASI_LORDS[r1] === RASI_LORDS[r2] ? 1 : 0.5;
+  const rasiMatch = [1, 7, 3, 4, 10, 11].includes(countR) ? 1 : (countR === 2 || countR === 12) ? 0 : 0.5;
+  const mahendraMatch = [4, 7, 10, 13, 16, 19, 22, 25].includes(countN) ? 1 : 0;
+  const streeDeerghaMatch = countN >= 13 ? 1 : (countN >= 9 ? 0.5 : 0);
+  const nakMatch = ![2, 4, 6, 8, 9, 11, 13, 15, 18, 20, 22, 24, 27].includes(countN) ? 1 : 0.5;
+  const yoniMatch = NAK_YONI[n1] === NAK_YONI[n2] ? 1 : 0.5;
+  const vashyaMatch = (r1 === r2 || countR === 7 || countR === 5 || countR === 9) ? 1 : 0.5;
+  const vrikshaMatch = (MILK_TREES.includes(n1) || MILK_TREES.includes(n2)) ? 1 : 0.5;
+  const ayushaMatch = ((n1 + n2) % 3 !== 0) ? 1 : 0.5;
+  const pakshiMatch = NAK_PAKSHI[n1] !== NAK_PAKSHI[n2] ? 1 : 0.5;
+  const bhutaMatch = Math.abs(NAK_BHUTA[n1] - NAK_BHUTA[n2]) <= 2 ? 1 : 0.5;
+  const gotraMatch = NAK_GOTRA[n1] !== NAK_GOTRA[n2] ? 1 : 0;
+  const varnaMatch = (r1 % 4) >= (r2 % 4) ? 1 : 0.5;
+  const lingaMatch = (n1 % 2) !== (n2 % 2) ? 1 : 0.5;
+  const dinaMatch = (countN % 9 !== 3 && countN % 9 !== 5 && countN % 9 !== 7) ? 1 : 0.5;
+  const grahaMatch = (APP_STATE.planetsData["ගුරු"].kpHouse !== 8 && p2Snap.planetsData["ගුරු"].kpHouse !== 8) ? 1 : 0.5;
+
+  const items = [
+    [isTa ? "1. நட்சத்திரப் பொருத்தம்" : "1. නැකත් පොරොන්දම", tNak(n1), tNak(n2), nakMatch],
+    [isTa ? "2. கணப் பொருத்தம்" : "2. ගණ පොරොන්දම", ganaNames[g1], ganaNames[g2], ganaMatch],
+    [isTa ? "3. மகேந்திரப் பொருத்தம்" : "3. මහේන්ද්‍ර පොරොන්දම", `${countN}`, `${tNak(n2)}`, mahendraMatch],
+    [isTa ? "4. ஸ்திரீ தீர்க்கப் பொருத்தம்" : "4. ස්ත්‍රී දීර්ඝ පොරොන්දම", `${countN} நட்சத்திரம்`, "-", streeDeerghaMatch],
+    [isTa ? "5. யோனிப் பொருத்தம்" : "5. යෝනි පොරොන්දම", `Yoni-${NAK_YONI[n1]+1}`, `Yoni-${NAK_YONI[n2]+1}`, yoniMatch],
+    [isTa ? "6. ராசிப் பொருத்தம்" : "6. රාශි පොරොන්දම", tRasi(r1), tRasi(r2), rasiMatch],
+    [isTa ? "7. ராசியாதிபதிப் பொருத்தம்" : "7. රාශ්‍යාධිපති පොරොන්දම", tPlanet(RASI_LORDS[r1]), tPlanet(RASI_LORDS[r2]), rasiLordMatch],
+    [isTa ? "8. வசியப் பொருத்தம்" : "8. වශ්‍ය පොරොන්දම", tRasi(r1), tRasi(r2), vashyaMatch],
+    [isTa ? "9. ரஜ்ஜுப் பொருத்தம் (மிக முக்கியம்)" : "9. රජ්ජු පොරොන්දම (ඉතා වැදගත්)", rajjuNames[NAK_RAJJU[n1]], rajjuNames[NAK_RAJJU[n2]], rajjuMatch],
+    [isTa ? "10. வேதைப் பொருத்தம்" : "10. වේධ පොරොන්දම", tNak(n1), tNak(n2), isVedha ? 0 : 1],
+    [isTa ? "11. விருட்சப் பொருத்தம்" : "11. වෘක්ෂ පොරොන්දම", MILK_TREES.includes(n1) ? (isTa?"பால் மரம்":"කිරි වෘක්ෂ") : (isTa?"வைர மரம்":"අරටු වෘක්ෂ"), MILK_TREES.includes(n2) ? (isTa?"பால் மரம்":"කිරි වෘක්ෂ") : (isTa?"வைர மரம்":"අරටු වෘක්ෂ"), vrikshaMatch],
+    [isTa ? "12. ஆயுள் பொருத்தம்" : "12. ආයුෂ පොරොන්දම", `${n1+1}`, `${n2+1}`, ayushaMatch],
+    [isTa ? "13. பட்சிப் பொருத்தம்" : "13. පක්ෂි පොරොන්දම", pakshiNames[NAK_PAKSHI[n1]], pakshiNames[NAK_PAKSHI[n2]], pakshiMatch],
+    [isTa ? "14. பூதப் பொருத்தம்" : "14. භූත පොරොන්දම", bhutaNames[NAK_BHUTA[n1]], bhutaNames[NAK_BHUTA[n2]], bhutaMatch],
+    [isTa ? "15. கோத்திரப் பொருத்தம்" : "15. ගෝත්‍ර පොරොන්දම", `Rishi-${NAK_GOTRA[n1]+1}`, `Rishi-${NAK_GOTRA[n2]+1}`, gotraMatch],
+    [isTa ? "16. வர்ணப் பொருத்தம்" : "16. වර්ණ පොරොන්දම", tRasi(r1), tRasi(r2), varnaMatch],
+    [isTa ? "17. லிங்கப் பொருத்தம்" : "17. ලිංග පොරොන්දම", (n1%2===0?"පුරුෂ":"ස්ත්‍රී"), (n2%2===0?"පුරුෂ":"ස්ත්‍රී"), lingaMatch],
+    [isTa ? "18. நாடிப் பொருத்தம் (மிக முக்கியம்)" : "18. නාඩි පොරොන්දම (ඉතා වැදගත්)", nadiNames[NAK_NADI[n1]], nadiNames[NAK_NADI[n2]], nadiMatch],
+    [isTa ? "19. தினப் பொருத்தம்" : "19. දින පොරොන්දම", `${countN}`, "-", dinaMatch],
+    [isTa ? "20. கிரகப் பொருத்தம்" : "20. ග්‍රහ පොරොන්දම", tRasi(APP_STATE.lagnaKP.rasiIdx), tRasi(p2Snap.lagnaKP.rasiIdx), grahaMatch]
+  ];
+
+  const totalScore = items.reduce((acc, it) => acc + it[3], 0);
+  const mars1 = APP_STATE.planetsData["කුජ"].kpHouse;
+  const mars2 = p2Snap.planetsData["කුජ"].kpHouse;
+  const d1 = [1, 2, 4, 7, 8, 12].includes(mars1);
+  const d2 = [1, 2, 4, 7, 8, 12].includes(mars2);
+  let kujaStatus = isTa ? "இருவருக்கும் செவ்வாய் தோஷம் இல்லை (சுபம்)" : "දෙදෙනාටම කුජ දෝෂ නැත (සුබයි)";
+  if (d1 && d2) kujaStatus = isTa ? "இருவருக்கும் செவ்வாய் தோஷம் உள்ளதால் தோஷம் சமன் (சுபம்)" : "දෙදෙනාටම කුජ දෝෂ ඇති බැවින් දෝෂ භංග වේ (සුබයි)";
+  else if (d1 || d2) kujaStatus = isTa ? `ஒருவருக்கு மட்டும் செவ்வாய் தோஷம் உள்ளது (கிரக நிலை: ${mars1} / ${mars2})` : `එක් අයෙකුට පමණක් කුජ දෝෂ ඇත (කුජ භාව: ${mars1} / ${mars2})`;
+
+  PORONDAM_STATE = { p2Snap, items, totalScore, kujaStatus };
+
+  document.getElementById("porondamResultArea").classList.remove("hidden");
+  document.getElementById("porondamSummaryBox").innerHTML = `
+    <div class="bg-slate-950 border border-emerald-500/35 rounded-xl p-3.5 text-center">
+      <div class="text-xs text-slate-400">${isTa ? "மொத்த பொருத்த மதிப்பெண்" : "මුළු පොරොන්දම් ලකුණු"}</div>
+      <div class="text-2xl font-bold text-emerald-400 mt-1">${totalScore} / 20</div>
+      <div class="text-[11px] text-amber-300 mt-1">${totalScore >= 13 ? (isTa ? "மிகச் சிறந்த பொருத்தம்" : "ඉතා හොඳින් ගැළපේ") : (totalScore >= 10 ? (isTa ? "நடுத்தர பொருத்தம்" : "මධ්‍යස්ථව ගැළපේ") : (isTa ? "கவனிக்க வேண்டிய பொருத்தம்" : "පරීක්ෂාකාරී විය යුතුයි"))}</div>
+    </div>
+    <div class="bg-slate-950 border border-pink-500/35 rounded-xl p-3.5">
+      <div class="text-xs text-slate-400">${isTa ? "லக்னம் & ராசி ஒப்பீடு" : "ලග්න හා චන්ද්‍ර රාශි"}</div>
+      <div class="text-xs font-bold text-slate-100 mt-1">${APP_STATE.name}: ${tRasi(APP_STATE.lagnaKP.rasiIdx)} / ${tRasi(r1)}</div>
+      <div class="text-xs font-bold text-pink-300 mt-1">${p2Name}: ${tRasi(p2Snap.lagnaKP.rasiIdx)} / ${tRasi(r2)}</div>
+    </div>
+    <div class="bg-slate-950 border border-amber-500/35 rounded-xl p-3.5">
+      <div class="text-xs text-slate-400">${isTa ? "செவ்வாய் தோஷ ஆய்வு" : "කුජ දෝෂ පරීක්ෂාව"}</div>
+      <div class="text-xs font-semibold text-amber-300 mt-1 leading-relaxed">${kujaStatus}</div>
+    </div>
+  `;
+
+  document.getElementById("porondamTableBody").innerHTML = items.map(([label, v1, v2, sc]) => {
+    const badge = sc === 1
+      ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${goodText}</span>`
+      : (sc === 0.5
+        ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">${midText}</span>`
+        : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">${badText}</span>`);
+    return `<tr><td class="p-2.5 font-semibold text-slate-200">${label}</td><td class="p-2.5">${v1}</td><td class="p-2.5">${v2}</td><td class="p-2.5">${badge}</td><td class="p-2.5 font-bold text-amber-300">${sc}</td></tr>`;
+  }).join("");
+}
+
+function askPorondamAIPrediction() {
+  if (!PORONDAM_STATE) calculatePorondam();
+  const { p2Snap, items, totalScore, kujaStatus } = PORONDAM_STATE;
+  const isTa = LANG === "ta";
+
+  // Switch to AI Chat tab so user sees the full deep response
+  document.querySelector('[data-tab="ai-chat"]').click();
+
+  const tableSummary = items.map(it => `${it[0]}: ${it[1]} vs ${it[2]} (Score: ${it[3]})`).join("\n");
+  const p2Details = `Partner Name: ${p2Snap.name} | Birth: ${p2Snap.dateStr} ${p2Snap.timeStr}
+Partner Lagna: ${tRasi(p2Snap.lagnaKP.rasiIdx)} (Sub: ${tPlanet(p2Snap.lagnaKP.subLord)})
+Partner Moon: ${tRasi(p2Snap.planetsData["චන්ද්‍ර"].rasiIdx)}, ${tNak(p2Snap.planetsData["චන්ද්‍ර"].nakIdx)}
+Partner 7th Cusp Sub-Lord: ${tPlanet(p2Snap.cuspsData[6].subLord)} | Venus House: ${p2Snap.planetsData["ශුක්‍ර"].kpHouse} | Mars House: ${p2Snap.planetsData["කුජ"].kpHouse}`;
+
+  const q = isTa
+    ? `திருமணப் பொருத்த ஆய்வு & எதிர்கால கணிப்பு (Porondam & Marriage Prediction):
+முதல் நபர் (${APP_STATE.name}) மற்றும் இரண்டாவது நபர் (${p2Snap.name}) ஆகியோரின் ஜாதகங்களை ஒப்பிட்டு கீழே உள்ள 20 பொருத்தங்கள் (${totalScore}/20), செவ்வாய் தோஷ நிலை (${kujaStatus}), மற்றும் இருவரின் 7-ம் பாவ KP Sub-Lords அடிப்படையில்:
+1. இவர்களின் திருமண பொருத்தம் எவ்வளவு வலிமையானது? (ரஜ்ஜு, நாடி, கணப் பொருத்தங்களின் தாக்கம்)
+2. திருமணத்திற்குப் பிறகு இவர்களின் குடும்ப வாழ்க்கை, அன்பு, மற்றும் புரிந்துணர்வு எப்படி இருக்கும்?
+3. இருவரின் ஜாதகப்படி பொருளாதார முன்னேற்றம், வீடு/வாகன யோகம் மற்றும் புத்திர பாக்கியம் எப்படி அமையும்?
+4. திருமணத்திற்கு உகந்த காலகட்டம் (2026-2028) மற்றும் ஏதேனும் தோஷங்கள் இருந்தால் செய்ய வேண்டிய எளிய பரிகாரங்கள் என்ன?
+என்பதை மிகவும் விரிவாகவும் தெளிவாகவும் தமிழில் கணிக்கவும்.
+
+${p2Details}
+
+20 PORONDAM RESULTS:
+${tableSummary}`
+    : `විවාහ පොරොන්දම් සහ අනාගත පවුල් ජීවිත අනාවැකි විග්‍රහය (Porondam & Marriage Predictions):
+පළමු පුද්ගලයා (${APP_STATE.name}) සහ දෙවන පුද්ගලයා (${p2Snap.name}) යන දෙදෙනාගේ ජන්ම පත්‍ර, විසි පොරොන්දම් ලකුණු (${totalScore}/20), කුජ දෝෂ තත්ත්වය (${kujaStatus}), නවාංශකය සහ 7 වන භාවයේ KP Sub-Lords පදනම් කරගෙන:
+1. මෙම දෙදෙනාගේ විවාහ ගැළපීමේ සැබෑ ශක්තිය (රජ්ජු, නාඩි, ගණ, රාශි පොරොන්දම් සහ කුජ දෝෂ භංග වීම ඇතුළුව)
+2. විවාහයෙන් පසු දෙදෙනා අතර අන්‍යෝන්‍ය අවබෝධය, ආදරය සහ පවුල් සමගිය ගොඩනැගෙන ආකාරය
+3. විවාහයෙන් පසු ආර්ථික දියුණුව, නිවාස/වාහන ලාභ සහ දරු ඵල පිළිබඳ අනාවැකි
+4. විවාහයට වඩාත් සුබ කාල වකවානු (2026–2028) සහ ඇතිවිය හැකි බාධක අවම කර ගැනීමට කළ යුතු ශාන්තිකර්ම
+ඉතා දීර්ඝව, සවිස්තරාත්මකව සහ ප්‍රායෝගිකව සිංහලෙන් විග්‍රහ කර දෙන්න.
+
+${p2Details}
+
+20 PORONDAM RESULTS:
+${tableSummary}`;
+
+  sendCustomPrompt(q, isTa
+    ? `💑 ${APP_STATE.name} & ${p2Snap.name} — 20 பொருத்தங்கள் (${totalScore}/20) & AI திருமண கணிப்புகள்`
+    : `💑 ${APP_STATE.name} සහ ${p2Snap.name} — විසි පොරොන්දම් (${totalScore}/20) හා AI විවාහ අනාවැකි`
+  );
+}
+
 function renderAllUI() {
   const s = APP_STATE;
   const T = I18N[LANG];
@@ -842,6 +1113,7 @@ function renderAllUI() {
 
   document.getElementById("ayanamsaBadge").textContent = `${s.ayanType} (${formatDMS(s.ayanamsa)})`;
   document.getElementById("tzAppliedTag").textContent = `UTC+${s.effTz}`;
+  document.getElementById("porPerson1Badge").textContent = `1: ${s.name} (${tRasi(s.lagnaKP.rasiIdx)} / ${tNak(moonKP.nakIdx)})`;
 
   const panchVals = [
     `${tRasi(s.lagnaKP.rasiIdx)} ${formatDMS(s.lagnaKP.degInRasi)}`,
@@ -987,9 +1259,9 @@ function resetChat() {
   const moonKP = s.planetsData["චන්ද්‍ර"];
   document.getElementById("chatMessages").innerHTML = "";
   if (LANG === "ta") {
-    addMsg("ai", `வணக்கம் <b>${s.name}</b>! 🙏 உங்கள் <b>${tRasi(s.lagnaKP.rasiIdx)} லக்ன</b> ஜாதகம் (Sub-Lord: <b>${tPlanet(s.lagnaKP.subLord)}</b>, நட்சத்திரம்: <b>${tNak(moonKP.nakIdx)} - ${moonKP.pada} பாதம்</b>) மற்றும் தற்போதைய <b>${tPlanet(s.currentDasha.md.lord)} - ${tPlanet(s.currentDasha.bh?.lord)}</b> தசா புத்தி கணக்கிடப்பட்டுள்ளது.<br>உங்கள் கேள்வியைக் கீழே கேளுங்கள்.`);
+    addMsg("ai", `வணக்கம் <b>${s.name}</b>! 🙏 உங்கள் <b>${tRasi(s.lagnaKP.rasiIdx)} லக்ன</b> ஜாதகம் (Sub-Lord: <b>${tPlanet(s.lagnaKP.subLord)}</b>, நட்சத்திரம்: <b>${tNak(moonKP.nakIdx)} - ${moonKP.pada} பாதம்</b>) மற்றும் தற்போதைய <b>${tPlanet(s.currentDasha.md.lord)} - ${tPlanet(s.currentDasha.bh?.lord)}</b> தசா புத்தி கணக்கிடப்பட்டுள்ளது.<br>உங்கள் கேள்வியைக் கீழே கேளுங்கள் அல்லது <b>💑 திருமணப் பொருத்தம்</b> தாவலைப் பயன்படுத்துங்கள்.`);
   } else {
-    addMsg("ai", `ආයුබෝවන් <b>${s.name}</b>! 🙏 ඔබගේ <b>${tRasi(s.lagnaKP.rasiIdx)} ලග්න</b> කේන්දරය (Sub-Lord: <b>${s.lagnaKP.subLord}</b>, නැකත: <b>${tNak(moonKP.nakIdx)} - ${moonKP.pada} පාදය</b>) සහ වත්මන් <b>${s.currentDasha.md.lord} - ${s.currentDasha.bh?.lord}</b> දශාව ගණනය කර අවසන්.<br>ඕනෑම ප්‍රශ්නයක් පහතින් අසන්න.`);
+    addMsg("ai", `ආයුබෝවන් <b>${s.name}</b>! 🙏 ඔබගේ <b>${tRasi(s.lagnaKP.rasiIdx)} ලග්න</b> කේන්දරය (Sub-Lord: <b>${s.lagnaKP.subLord}</b>, නැකත: <b>${tNak(moonKP.nakIdx)} - ${moonKP.pada} පාදය</b>) සහ වත්මන් <b>${s.currentDasha.md.lord} - ${s.currentDasha.bh?.lord}</b> දශාව ගණනය කර අවසන්.<br>ඕනෑම ප්‍රශ්නයක් පහතින් අසන්න නැතිනම් <b>💑 පොරොන්දම් ගැළපීම</b> ටැබ් එක භාවිතා කරන්න.`);
   }
 }
 
@@ -1032,12 +1304,17 @@ KP CUSPS:\n${cusps}
 KP SIGNIFICATORS:\n${sigs}`;
 }
 
-async function sendQuestion() {
+function sendQuestion() {
   const inp = document.getElementById("chatInput");
   const q = inp.value.trim();
   if (!q || !APP_STATE) return;
   inp.value = "";
-  addMsg("user", q);
+  sendCustomPrompt(q, q);
+}
+
+async function sendCustomPrompt(promptQuestion, displayBubbleText) {
+  if (!APP_STATE) return;
+  addMsg("user", displayBubbleText);
 
   const box = document.getElementById("chatMessages");
   const loader = document.createElement("div");
@@ -1052,13 +1329,13 @@ async function sendQuestion() {
 
 ${buildDeepKPContext()}
 
-பயனரின் கேள்வி: ${q}`
+பயனரின் கேள்வி: ${promptQuestion}`
     : `ඔබ ප්‍රවීණ ශ්‍රී ලාංකික වේදීය සහ ක්‍රිෂ්ණමූර්ති පද්ධති (KP System) ජ්‍යෝතිෂ්‍යවේදියෙකි.
 පහත ජන්ම පත්‍රයේ KP Sub-Lords, ABCD නිවේදක ග්‍රහයන්, හඳුනාගත් ග්‍රහ යෝග සහ වත්මන් ග්‍රහ අපල තත්ත්වයන් පදනම් කරගෙන පරිශීලකයාගේ ප්‍රශ්නයට **ඉතා දීර්ඝ, සවිස්තරාත්මක, කරුණු සහිත සහ ප්‍රායෝගික පිළිතුරක් සිංහලෙන් (Sinhala)** ලබා දෙන්න.
 
 ${buildDeepKPContext()}
 
-පරිශීලකයාගේ ප්‍රශ්නය: ${q}`;
+පරිශීලකයාගේ ප්‍රශ්නය: ${promptQuestion}`;
 
   try {
     const res = await fetch("/api/chat", {
