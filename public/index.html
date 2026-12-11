@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>නැකැත් මඬල AI — ගැඹුරු ජ්‍යෝතිෂ්‍ය හා ක්‍රිෂ්ණමූර්ති (KP) විශ්ලේෂණ පද්ධතිය</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>නැකැත් මඬල AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -39,7 +37,7 @@
     </div>
     <div class="flex items-center gap-2 text-xs">
       <span id="ayanamsaBadge" class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">KP New Ayanamsa</span>
-      <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5"><span>🖨️</span> කේන්දර පිටපත / PDF</button>
+      <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5"><span>🖨️</span> කේන්දර පිටපත</button>
     </div>
   </div>
 </header>
@@ -60,82 +58,69 @@
             <input type="date" id="birthDate" value="1995-03-07" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1">උපන් වේලාව (තත්පර සමඟ)</label>
+            <label class="block text-xs text-slate-400 mb-1">උපන් වේලාව</label>
             <input type="time" id="birthTime" step="1" value="11:30:00" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">උපන් නගරය (ශ්‍රී ලංකාව / ලෝකය)</label>
+          <label class="block text-xs text-slate-400 mb-1">උපන් නගරය</label>
           <select id="citySelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
-            <option value="6.9271,79.8612,5.5,Colombo">කොළඹ (Colombo) - 6.93°N, 79.86°E</option>
-            <option value="7.2906,80.6337,5.5,Kandy">මහනුවර (Kandy) - 7.29°N, 80.63°E</option>
-            <option value="7.4863,80.3623,5.5,Kurunegala">කුරුණෑගල (Kurunegala) - 7.49°N, 80.36°E</option>
-            <option value="6.0535,80.2210,5.5,Galle">ගාල්ල (Galle) - 6.05°N, 80.22°E</option>
-            <option value="5.9549,80.5550,5.5,Matara">මාතර (Matara) - 5.95°N, 80.55°E</option>
-            <option value="9.6615,80.0255,5.5,Jaffna">යාපනය (Jaffna) - 9.66°N, 80.03°E</option>
-            <option value="8.3114,80.4037,5.5,Anuradhapura">අනුරාධපුරය (Anuradhapura) - 8.31°N, 80.40°E</option>
-            <option value="6.6828,80.3992,5.5,Ratnapura">රත්නපුර (Ratnapura) - 6.68°N, 80.40°E</option>
-            <option value="7.0840,80.0098,5.5,Gampaha">ගම්පහ (Gampaha) - 7.08°N, 80.01°E</option>
-            <option value="6.9895,81.0557,5.5,Badulla">බදුල්ල (Badulla) - 6.99°N, 81.06°E</option>
-            <option value="7.7170,81.7000,5.5,Batticaloa">මඩකලපුව (Batticaloa) - 7.72°N, 81.70°E</option>
-            <option value="-36.8485,174.7633,12.0,Auckland">ඕක්ලන්ඩ් (Auckland, NZ) - 36.85°S, 174.76°E</option>
-            <option value="custom">වෙනත් ස්ථානයක් (අක්ෂාංශ/දේශාංශ ඇතුළත් කරන්න)</option>
+            <option value="6.9271,79.8612,5.5,Colombo">කොළඹ</option>
+            <option value="7.2906,80.6337,5.5,Kandy">මහනුවර</option>
+            <option value="6.0535,80.2210,5.5,Galle">ගාල්ල</option>
+            <option value="-36.8485,174.7633,12.0,Auckland">ඕක්ලන්ඩ් (NZ)</option>
+            <option value="custom">වෙනත් (Custom)</option>
           </select>
         </div>
         <div id="customCoords" class="hidden grid grid-cols-3 gap-2 pt-1">
-          <div><label class="block text-[11px] text-slate-400">අක්ෂාංශ (Lat)</label><input type="number" step="0.0001" id="customLat" value="6.9271" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs"></div>
-          <div><label class="block text-[11px] text-slate-400">දේශාංශ (Lon)</label><input type="number" step="0.0001" id="customLon" value="79.8612" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs"></div>
-          <div><label class="block text-[11px] text-slate-400">UTC වෙනස</label><input type="number" step="0.5" id="customTz" value="5.5" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs"></div>
+          <div><input type="number" step="0.0001" id="customLat" value="6.9271" placeholder="Lat" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-slate-200"></div>
+          <div><input type="number" step="0.0001" id="customLon" value="79.8612" placeholder="Lon" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-slate-200"></div>
+          <div><input type="number" step="0.5" id="customTz" value="5.5" placeholder="TZ" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-slate-200"></div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs text-slate-400 mb-1">අයනාංශ ක්‍රමය</label>
+            <label class="block text-xs text-slate-400 mb-1">අයනාංශය</label>
             <select id="ayanamsaType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
               <option value="KP">KP New Ayanamsa</option>
-              <option value="LAHIRI">ලහිරි (Lahiri / Chitrapaksha)</option>
-              <option value="RAMAN">B.V. රාමන් (Raman)</option>
+              <option value="LAHIRI">Lahiri</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1">1996-2006 ශ්‍රී ලංකා වේලාව</label>
+            <label class="block text-xs text-slate-400 mb-1">වේලා කලාපය</label>
             <select id="slHistoricalTz" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
-              <option value="AUTO">ස්වයංක්‍රීය (Auto Historical)</option>
-              <option value="OFF">සාමාන්‍ය UTC+5:30</option>
+              <option value="AUTO">Auto Historical</option>
+              <option value="OFF">සාමාන්‍ය</option>
             </select>
           </div>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">✨ කේන්දරය හා KP පද්ධතිය ගණනය කරන්න</button>
+        <!-- මේ බොත්තම type="submit" වෙනුවට type="button" දැම්මා. ඒකෙන් refresh වෙන එක නවතිනවා -->
+        <button type="button" onclick="calculateAll()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">✨ කේන්දරය ගණනය කරන්න</button>
       </form>
     </div>
 
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
       <h3 class="serif-si text-sm font-bold text-amber-400 mb-2.5 flex items-center justify-between">
-        <span>🌙 ජන්ම පංචාංගය හා මූලික තොරතුරු</span>
+        <span>🌙 ජන්ම පංචාංගය</span>
         <span id="tzAppliedTag" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">UTC+5:30</span>
       </h3>
       <div id="panchangaGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
     </div>
 
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-      <h3 class="serif-si text-sm font-bold text-emerald-400 mb-2">⚡ KP පාලක ග්‍රහයන් (Ruling Planets)</h3>
-      <p class="text-[11px] text-slate-400 mb-2">ජන්ම අවස්ථාවේ සිද්ධි ස්ථිර කරන ප්‍රධාන පාලක ග්‍රහයන්:</p>
+      <h3 class="serif-si text-sm font-bold text-emerald-400 mb-2">⚡ KP පාලක ග්‍රහයන්</h3>
       <div id="rulingPlanetsBox" class="space-y-1.5 text-xs"></div>
     </div>
   </aside>
 
   <section class="lg:col-span-8 space-y-5 print-area">
-
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h2 id="chartTitle" class="serif-si text-lg font-bold text-amber-400">ලග්න කේන්දර සටහන (D1 - Rasi)</h2>
-          <p id="chartSubtitle" class="text-xs text-slate-400">සාම්ප්‍රදායික ශ්‍රී ලාංකික කොටු 12 කේන්දර පිටපත</p>
+          <h2 id="chartTitle" class="serif-si text-lg font-bold text-amber-400">ලග්න කේන්දර සටහන (D1)</h2>
         </div>
         <div class="flex flex-wrap gap-1.5 no-print" id="chartSelectorBtns">
-          <button data-chart="D1" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">D1 ලග්න</button>
-          <button data-chart="D9" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D9 නවාංශක</button>
+          <button data-chart="D1" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">D1</button>
           <button data-chart="KP" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">KP භාව</button>
-          <button data-chart="D10" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D10 දශාංශක</button>
         </div>
       </div>
 
@@ -157,14 +142,13 @@
             <div class="k-cell diag-br" id="rasi-5"></div>
           </div>
         </div>
-
         <div class="md:col-span-5 space-y-3">
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <h4 class="text-xs font-bold text-amber-400 mb-2">🪐 ග්‍රහ ස්ඵුට සාරාංශය (Sidereal)</h4>
+            <h4 class="text-xs font-bold text-amber-400 mb-2">🪐 ග්‍රහ ස්ඵුට සාරාංශය</h4>
             <div id="miniPlanetList" class="space-y-1 text-xs max-h-56 overflow-y-auto scrollbar-thin"></div>
           </div>
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <h4 class="text-xs font-bold text-purple-400 mb-1.5">🔮 හඳුනාගත් ග්‍රහ යෝග හා දෝෂ</h4>
+            <h4 class="text-xs font-bold text-purple-400 mb-1.5">🔮 ග්‍රහ යෝග</h4>
             <div id="yogasList" class="flex flex-wrap gap-1.5 text-[11px]"></div>
           </div>
         </div>
@@ -173,29 +157,21 @@
 
     <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl no-print">
       <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 scrollbar-thin" id="mainTabs">
-        <button data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 AI ජ්‍යෝතිෂ්‍යවේදී සංවාදය</button>
-        <button data-tab="kp-tables" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">📐 KP 249 Sub-Lords & භාව</button>
-        <button data-tab="kp-significators" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">🎯 KP ABCD නිවේදක ග්‍රහයන්</button>
-        <button data-tab="shadbala-sav" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">📊 ෂඩ්බල හා අෂ්ටකවර්ග</button>
-        <button data-tab="dasha-tree" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">⏳ විංශෝත්තරී දශා/භුක්ති</button>
+        <button data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 AI සංවාදය</button>
+        <button data-tab="kp-tables" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">📐 KP 249 Sub-Lords</button>
+        <button data-tab="kp-significators" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">🎯 ABCD නිවේදක</button>
+        <button data-tab="shadbala-sav" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">📊 ෂඩ්බල</button>
+        <button data-tab="dasha-tree" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">⏳ දශා</button>
       </div>
 
       <div id="tab-ai-chat" class="tab-content p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
-          <div>
-            <h3 class="serif-si text-sm font-bold text-amber-300">නැකැත් මඬල AI ජ්‍යෝතිෂ්‍ය උපදේශක</h3>
-            <p class="text-[11px] text-slate-400">ඔබේ KP Sub-Lords, ABCD නිවේදක භාව, ෂඩ්බල සහ වත්මන් දශාව අනුව ඕනෑම ප්‍රශ්නයක් අසන්න.</p>
-          </div>
+          <h3 class="serif-si text-sm font-bold text-amber-300">AI ජ්‍යෝතිෂ්‍ය උපදේශක</h3>
           <button onclick="resetChat()" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">🔄 නව සංවාදයක්</button>
-        </div>
-        <div class="flex flex-wrap gap-1.5" id="quickChips">
-          <button onclick="askQuick('මගේ රැකියාව, ව්‍යාපාර දියුණුව සහ 10 වන භාවයේ KP Sub-Lord පලාපල කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-200 transition">💼 රැකියාව හා ව්‍යාපාර</button>
-          <button onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ KP Sub-Lord විග්‍රහය කුමක්ද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-200 transition">💍 විවාහය හා සබඳතා</button>
-          <button onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද? (3, 9, 12 භාව අනුව)')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-200 transition">✈️ විදේශ ගමන් යෝග</button>
         </div>
         <div id="chatMessages" class="h-80 overflow-y-auto space-y-3 p-3 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
         <form id="chatForm" class="flex gap-2">
-          <input type="text" id="chatInput" placeholder="ඔබේ ප්‍රශ්නය සිංහලෙන් හෝ Singlish වලින් මෙහි ලියන්න..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500">
+          <input type="text" id="chatInput" placeholder="ප්‍රශ්නය ලියන්න..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500">
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">අසන්න ➤</button>
         </form>
       </div>
@@ -206,18 +182,18 @@
           <div class="overflow-x-auto rounded-xl border border-slate-800">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                <tr><th class="p-2.5">ග්‍රහයා</th><th class="p-2.5">රාශිය හා අංශක</th><th class="p-2.5">භාවය</th><th class="p-2.5">නැකත (පාදය)</th><th class="p-2.5">රාශි අධිපති</th><th class="p-2.5">නැකත් අධිපති</th><th class="p-2.5 text-amber-400">Sub</th><th class="p-2.5 text-emerald-400">SS</th></tr>
+                <tr><th class="p-2.5">ග්‍රහයා</th><th class="p-2.5">රාශිය</th><th class="p-2.5">භාවය</th><th class="p-2.5">නැකත</th><th class="p-2.5">රාශි අධිපති</th><th class="p-2.5">නැකත් අධිපති</th><th class="p-2.5 text-amber-400">Sub</th><th class="p-2.5 text-emerald-400">SS</th></tr>
               </thead>
               <tbody id="kpPlanetTable" class="divide-y divide-slate-800/70"></tbody>
             </table>
           </div>
         </div>
         <div>
-          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🏛️ Placidus භාව ස්ඵුට 1–12</h3>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🏛️ Placidus භාව ස්ඵුට</h3>
           <div class="overflow-x-auto rounded-xl border border-slate-800">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                <tr><th class="p-2.5">භාවය</th><th class="p-2.5">රාශිය හා අංශක</th><th class="p-2.5">නැකත</th><th class="p-2.5">රාශි අධිපති</th><th class="p-2.5">නැකත් අධිපති</th><th class="p-2.5 text-amber-400">Sub</th><th class="p-2.5 text-emerald-400">SS</th></tr>
+                <tr><th class="p-2.5">භාවය</th><th class="p-2.5">රාශිය</th><th class="p-2.5">නැකත</th><th class="p-2.5">රාශි අධිපති</th><th class="p-2.5">නැකත් අධිපති</th><th class="p-2.5 text-amber-400">Sub</th><th class="p-2.5 text-emerald-400">SS</th></tr>
               </thead>
               <tbody id="kpCuspTable" class="divide-y divide-slate-800/70"></tbody>
             </table>
@@ -245,23 +221,85 @@
           <div id="savGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
         </div>
         <div>
-          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">💪 ග්‍රහ ෂඩ්බල විශ්ලේෂණය (Rupas)</h3>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">💪 ග්‍රහ ෂඩ්බල විශ්ලේෂණය</h3>
           <div id="shadbalaBars" class="space-y-2.5"></div>
         </div>
       </div>
 
       <div id="tab-dasha-tree" class="tab-content hidden p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="serif-si text-sm font-bold text-amber-400">⏳ විංශෝත්තරී මහ දශා → භුක්ති → අන්තර් දශා</h3>
-          </div>
+          <h3 class="serif-si text-sm font-bold text-amber-400">⏳ විංශෝත්තරී දශා</h3>
           <div id="currentDashaBanner" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold"></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-            <div class="text-xs font-bold text-slate-400 mb-2 px-1">1. මහ දශා</div>
+            <div class="text-xs font-bold text-slate-400 mb-2 px-1">මහ දශා</div>
             <div id="mahadashaList" class="space-y-1 max-h-72 overflow-y-auto scrollbar-thin text-xs"></div>
           </div>
           <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-            <div class="text-xs font-bold text-slate-400 mb-2 px-1">2. භුක්ති</div>
-            <div id="bhuktiList" class="space-y-1 max-h-72 overflow-y-auto scroll
+            <div class="text-xs font-bold text-slate-400 mb-2 px-1">භුක්ති</div>
+            <div id="bhuktiList" class="space-y-1 max-h-72 overflow-y-auto scrollbar-thin text-xs"></div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-xs font-bold text-slate-400 mb-2 px-1">අන්තර් දශා</div>
+            <div id="pratyantarList" class="space-y-1 max-h-72 overflow-y-auto scrollbar-thin text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== 1. BASIC DATA & UTILS =====
+const RASI_SI = ["මේෂ", "වෘෂභ", "මිථුන", "කටක", "සිංහ", "කන්‍යා", "තුලා", "වෘශ්චික", "ධනු", "මකර", "කුම්භ", "මීන"];
+const RASI_SHORT = ["මේෂ", "වෘෂ", "මිථු", "කටක", "සිංහ", "කන්‍යා", "තුලා", "වෘශ්", "ධනු", "මකර", "කුම්භ", "මීන"];
+const RASI_LORDS = ["කුජ", "ශුක්‍ර", "බුධ", "චන්ද්‍ර", "රවි", "බුධ", "ශුක්‍ර", "කුජ", "ගුරු", "ශනි", "ශනි", "ගුරු"];
+const NAKSHATRA_SI = ["අස්විද", "බෙරණ", "කැති", "රෙහෙණ", "මුවසිරස", "අද", "පුනාවස", "පුෂ", "අස්ලිස", "මා", "පුවපල්", "උත්‍රපල්", "හත", "සිත", "සා", "විසා", "අනුර", "දෙට", "මුල", "පුවසල", "උත්‍රසල", "සුවණ", "දෙනට", "සියාවස", "පුවපුටුප", "උත්‍රපුටුප", "රේවතී"];
+const DASHA_LORDS = ["කේතු", "ශුක්‍ර", "රවි", "චන්ද්‍ර", "කුජ", "රාහු", "ගුරු", "ශනි", "බුධ"];
+const DASHA_YEARS = { "කේතු": 7, "ශුක්‍ර": 20, "රවි": 6, "චන්ද්‍ර": 10, "කුජ": 7, "රාහු": 18, "ගුරු": 16, "ශනි": 19, "බුධ": 17 };
+const HOUSE_MEANINGS = ["තමා, ශරීරය", "ධනය, කුටුම්භය", "සහෝදරයන්, වික්‍රමය", "මව, නිවාස", "දරුවන්, ප්‍රේමය", "රැකියාව, රෝග", "විවාහය, සහකරු", "හදිසි වෙනස්වීම්", "පියා, ධර්මය", "වෘත්තීය ගෞරවය", "ලාභ, ආදායම්", "වැය, විදේශ"];
+
+let APP_STATE = null;
+let CURRENT_CHART = "D1";
+let SELECTED_MD_IDX = 0;
+let SELECTED_BH_IDX = 0;
+
+function norm360(deg) { let x = deg % 360; return x < 0 ? x + 360 : x; }
+function deg2rad(d) { return d * Math.PI / 180; }
+function rad2deg(r) { return r * 180 / Math.PI; }
+function formatDMS(deg) {
+  const d = Math.floor(deg); const mFloat = (deg - d) * 60; const m = Math.floor(mFloat); const s = Math.round((mFloat - m) * 60);
+  return `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"`;
+}
+
+// ===== 2. CALCULATIONS =====
+function getJulianDay(year, month, day, hourUT) {
+  if (month <= 2) { year -= 1; month += 12; }
+  const A = Math.floor(year / 100); const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + (hourUT / 24.0) + B - 1524.5;
+}
+
+function getAyanamsa(jd, type) {
+  const T = (jd - 2451545.0) / 36525.0;
+  const yearsFrom1900 = (jd - 2415020.0) / 365.2421988;
+  if (type === "KP") return 22.370525 + (yearsFrom1900 * 50.2388475) / 3600.0;
+  return 23.85709 + (50.290966 * T * 100 + 1.111 * T * T) / 3600.0;
+}
+
+function computeTropicalPlanets(jd) {
+  const T = (jd - 2451545.0) / 36525.0;
+  const L0 = norm360(280.46646 + 36000.76983 * T);
+  const M = norm360(357.52911 + 35999.05029 * T);
+  const C_sun = (1.914602) * Math.sin(deg2rad(M)) + 0.019993 * Math.sin(2 * deg2rad(M));
+  const sunLon = norm360(L0 + C_sun);
+
+  const Lp = norm360(218.3164477 + 481267.88123421 * T);
+  const Mm = norm360(134.9633964 + 477198.8675055 * T);
+  const D = norm360(297.8501921 + 445267.1114034 * T);
+  const moonCorr = 6.288774 * Math.sin(deg2rad(Mm)) + 1.274 * Math.sin(deg2rad(2 * D - Mm)) + 0.658 * Math.sin(deg2rad(2 * D));
+  const moonLon = norm360(Lp + moonCorr);
+
+  function geocentric(a, e, iDeg, omegaDeg, wBarDeg, L0Deg, nDeg) {
+    const L = norm360(L0Deg + nDeg * T);
+    const
