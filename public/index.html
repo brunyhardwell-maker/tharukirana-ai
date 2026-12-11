@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>නැකැත් මඬල AI</title>
+<title>නැකැත් මඬල AI — ගැඹුරු ජ්‍යෝතිෂ්‍ය, යෝග, අපල හා KP විශ්ලේෂණය</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -30,7 +30,7 @@
       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-bold text-xl">☸</div>
       <div>
         <h1 class="serif-si text-xl font-bold text-amber-400">නැකැත් මඬල AI</h1>
-        <p class="text-xs text-slate-400">වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති පද්ධතිය (KP 249 Sub-Lords) • AI විශ්ලේෂණය</p>
+        <p class="text-xs text-slate-400">වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති (KP 249 Sub-Lords) • යෝග, අපල හා දීර්ඝ AI පලාපල</p>
       </div>
     </div>
     <div class="flex items-center gap-2 text-xs">
@@ -94,7 +94,7 @@
             </select>
           </div>
         </div>
-        <button type="button" onclick="calculateAll()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg cursor-pointer">✨ කේන්දරය ගණනය කරන්න</button>
+        <button type="button" onclick="calculateAll()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg cursor-pointer">✨ කේන්දරය, යෝග හා අපල ගණනය කරන්න</button>
       </div>
     </div>
 
@@ -120,6 +120,7 @@
           <button type="button" data-chart="D1" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">D1 ලග්න</button>
           <button type="button" data-chart="D9" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">D9 නවාංශක</button>
           <button type="button" data-chart="KP" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">KP භාව</button>
+          <button type="button" data-chart="D10" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">D10 දශාංශක</button>
         </div>
       </div>
 
@@ -144,10 +145,10 @@
         <div class="md:col-span-5 space-y-3">
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
             <h4 class="text-xs font-bold text-amber-400 mb-2">🪐 ග්‍රහ ස්ඵුට සාරාංශය</h4>
-            <div id="miniPlanetList" class="space-y-1 text-xs max-h-56 overflow-y-auto scrollbar-thin"></div>
+            <div id="miniPlanetList" class="space-y-1 text-xs max-h-48 overflow-y-auto scrollbar-thin"></div>
           </div>
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-            <h4 class="text-xs font-bold text-purple-400 mb-1.5">🔮 ග්‍රහ යෝග හා දෝෂ</h4>
+            <h4 class="text-xs font-bold text-purple-400 mb-1.5">🔮 යෝග හා වත්මන් අපල තත්ත්වය</h4>
             <div id="yogasList" class="flex flex-wrap gap-1.5 text-[11px]"></div>
           </div>
         </div>
@@ -156,31 +157,56 @@
 
     <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl no-print">
       <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 scrollbar-thin">
-        <button type="button" data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 AI සංවාදය</button>
+        <button type="button" data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 දීර්ඝ AI පලාපල සංවාදය</button>
+        <button type="button" data-tab="yogas-apala" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">🔮 යෝග ඵල හා අපල පරීක්ෂාව</button>
         <button type="button" data-tab="kp-tables" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">📐 KP 249 Sub-Lords</button>
         <button type="button" data-tab="kp-significators" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">🎯 ABCD නිවේදක</button>
         <button type="button" data-tab="shadbala-sav" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">📊 ෂඩ්බල / SAV</button>
         <button type="button" data-tab="dasha-tree" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap">⏳ දශා</button>
       </div>
 
+      <!-- TAB 1: Deep AI Chat -->
       <div id="tab-ai-chat" class="tab-content p-4 space-y-3">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-          <h3 class="serif-si text-sm font-bold text-amber-300">AI ජ්‍යෝතිෂ්‍ය උපදේශක (KP & වේදීය)</h3>
-          <button type="button" onclick="resetChat()" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">🔄 නව සංවාදයක්</button>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+          <div>
+            <h3 class="serif-si text-sm font-bold text-amber-300">ගැඹුරු ජ්‍යෝතිෂ්‍ය පලාපල විග්‍රහය (KP & වේදීය)</h3>
+            <p class="text-[11px] text-slate-400">යෝග ඵල, වත්මන් අපල තත්ත්වයන්, KP Sub-Lords සහ දශා පදනම් කරගෙන දීර්ඝ පිළිතුරු ලබා දේ.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="generateFullLifeReport()" class="text-xs px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold shadow cursor-pointer">📜 සම්පූර්ණ ජීවිත පලාපල වාර්තාව</button>
+            <button type="button" onclick="resetChat()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">🔄 නව සංවාදයක්</button>
+          </div>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="askQuick('මගේ රැකියාව සහ ව්‍යාපාර දියුණුව ගැන KP Sub-Lords සහ දශා අනුව ගැඹුරින් කියන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-200">💼 රැකියාව (10 භාවය)</button>
-          <button type="button" onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ KP පලාපල විස්තරාත්මකව කියන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-200">💍 විවාහය (7 භාවය)</button>
-          <button type="button" onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද? 3, 9, 12 භාව අනුව විග්‍රහ කරන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-200">✈️ විදේශ ගමන් (12 භාවය)</button>
-          <button type="button" onclick="askQuick('දැනට ගෙවෙන මහ දශාව සහ භුක්තිය මට කොහොමද? කළ යුතු ශාන්තිකර්ම මොනවාද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-200">⏳ වත්මන් දශා පලාපල</button>
+          <button type="button" onclick="askQuick('මගේ කේන්දරයේ ඇති විශේෂ ග්‍රහ යෝග සහ ඒවායින් මගේ ජීවිතයට ලැබෙන ඵල විස්තරාත්මකව පැහැදිලි කරන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-200">✨ මගේ යෝග ඵල විග්‍රහය</button>
+          <button type="button" onclick="askQuick('මට දැනට පවතින ග්‍රහ අපල තත්ත්වයන් (ඒරාෂ්ටක, දශා අපල, කුජ/රාහු දෝෂ) මොනවාද? ඒවාට කළ යුතු නිවැරදි ශාන්තිකර්ම මොනවාද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-200">🛡️ වත්මන් අපල හා ශාන්තිකර්ම</button>
+          <button type="button" onclick="askQuick('මගේ රැකියාව, ව්‍යාපාර දියුණුව සහ ආර්ථික තත්ත්වය ගැන KP Sub-Lords සහ දශා අනුව දීර්ඝ විග්‍රහයක් දෙන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-200">💼 රැකියාව හා ධන යෝග</button>
+          <button type="button" onclick="askQuick('මගේ විවාහය, සහකරුගේ ස්වභාවය සහ පවුල් ජීවිතය ගැන 7 වන භාවය හා නවාංශකය අනුව විස්තර කරන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-200">💍 විවාහය හා නවාංශක ඵල</button>
+          <button type="button" onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට ඇති යෝග සහ සුදුසු කාල වකවානු ගැන කියන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-200">✈️ විදේශ ගමන් යෝග</button>
         </div>
-        <div id="chatMessages" class="h-80 overflow-y-auto space-y-3 p-3 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
+        <div id="chatMessages" class="h-96 overflow-y-auto space-y-3 p-3.5 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
         <div class="flex gap-2">
           <input type="text" id="chatInput" onkeydown="if(event.key==='Enter') sendQuestion()" placeholder="ඔබේ ප්‍රශ්නය සිංහලෙන් ලියන්න..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100">
           <button type="button" onclick="sendQuestion()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm cursor-pointer">අසන්න ➤</button>
         </div>
       </div>
 
+      <!-- TAB 2: Detailed Yogas & Apala Analysis -->
+      <div id="tab-yogas-apala" class="tab-content hidden p-4 space-y-5">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="serif-si text-sm font-bold text-rose-400">🛡️ වත්මන් ග්‍රහ අපල හා ගෝචර පරීක්ෂාව (Current Apala & Remedies)</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">2026 ගෝචරය සහ දශා පදනම්ව</span>
+          </div>
+          <div id="apalaDetailedCards" class="space-y-3"></div>
+        </div>
+        <div class="border-t border-slate-800 pt-4">
+          <h3 class="serif-si text-sm font-bold text-emerald-400 mb-2.5">✨ ජන්ම පත්‍රයේ යෙදී ඇති විශේෂ ග්‍රහ යෝග සහ ඒවායේ ඵල</h3>
+          <div id="yogaDetailedCards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: KP 249 Sub-Lords -->
       <div id="tab-kp-tables" class="tab-content hidden p-4 space-y-5">
         <div class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full text-xs text-left">
@@ -200,6 +226,7 @@
         </div>
       </div>
 
+      <!-- TAB 4: ABCD Significators -->
       <div id="tab-kp-significators" class="tab-content hidden p-4">
         <div class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full text-xs text-left">
@@ -211,6 +238,7 @@
         </div>
       </div>
 
+      <!-- TAB 5: Shadbala / SAV -->
       <div id="tab-shadbala-sav" class="tab-content hidden p-4 space-y-5">
         <div>
           <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">📊 සර්වාෂ්ටකවර්ග භාව ලකුණු (SAV)</h3>
@@ -222,6 +250,7 @@
         </div>
       </div>
 
+      <!-- TAB 6: Dasha Tree -->
       <div id="tab-dasha-tree" class="tab-content hidden p-4 space-y-3">
         <div id="currentDashaBanner" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold"></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -251,6 +280,10 @@ const NAKSHATRA_SI = ["අස්විද", "බෙරණ", "කැති", "ර
 const DASHA_LORDS = ["කේතු", "ශුක්‍ර", "රවි", "චන්ද්‍ර", "කුජ", "රාහු", "ගුරු", "ශනි", "බුධ"];
 const DASHA_YEARS = { "කේතු": 7, "ශුක්‍ර": 20, "රවි": 6, "චන්ද්‍ර": 10, "කුජ": 7, "රාහු": 18, "ගුරු": 16, "ශනි": 19, "බුධ": 17 };
 const HOUSE_MEANINGS = ["තමා, ශරීරය", "ධනය, කුටුම්භය", "සහෝදරයන්, වික්‍රමය", "මව, නිවාස", "දරුවන්, ප්‍රේමය", "රැකියාව, රෝග", "විවාහය, සහකරු", "හදිසි වෙනස්වීම්", "පියා, ධර්මය", "වෘත්තීය ගෞරවය", "ලාභ, ආදායම්", "වැය, විදේශ"];
+
+const EXALT_RASI = { "රවි": 0, "චන්ද්‍ර": 1, "කුජ": 9, "බුධ": 5, "ගුරු": 3, "ශුක්‍ර": 11, "ශනි": 6 };
+const DEBIL_RASI = { "රවි": 6, "චන්ද්‍ර": 7, "කුජ": 3, "බුධ": 11, "ගුරු": 9, "ශුක්‍ර": 5, "ශනි": 0 };
+const OWN_RASIS = { "රවි": [4], "චන්ද්‍ර": [3], "කුජ": [0, 7], "බුධ": [2, 5], "ගුරු": [8, 11], "ශුක්‍ර": [1, 6], "ශනි": [9, 10] };
 
 let APP_STATE = null, CURRENT_CHART = "D1", SELECTED_MD_IDX = 0, SELECTED_BH_IDX = 0;
 
@@ -374,6 +407,164 @@ function getKPHouseNumber(pLon, cusps) {
   return 1;
 }
 
+// ============================================================================
+// DEEP YOGA & CURRENT APALA / TRANSIT ANALYZER
+// ============================================================================
+function analyzeYogasAndApala(planetsData, lagnaKP, cuspsData, currentDasha) {
+  const yogas = [];
+  const apalas = [];
+  const lagR = lagnaKP.rasiIdx;
+  const moonR = planetsData["චන්ද්‍ර"].rasiIdx;
+  const jupR = planetsData["ගුරු"].rasiIdx;
+  const sunR = planetsData["රවි"].rasiIdx;
+  const mercR = planetsData["බුධ"].rasiIdx;
+  const marsH = planetsData["කුජ"].kpHouse;
+
+  // 1. Gajakesari Yoga
+  const jupFromMoon = ((jupR - moonR + 12) % 12) + 1;
+  if ([1, 4, 7, 10].includes(jupFromMoon)) {
+    yogas.push({
+      title: "ගජකේසරී රාජ යෝගය",
+      status: "ප්‍රබල සුබ යෝගයකි",
+      desc: `චන්ද්‍රයාගෙන් ${jupFromMoon} වන කේන්ද්‍රස්ථානයේ ගුරු පිහිටීම නිසා උසස් බුද්ධිය, සමාජ ගෞරවය, නායකත්වය සහ ගුරු මහ දශා/අතුරු දශා වලදී විශේෂ දියුණුවක් හිමි වේ.`
+    });
+  }
+
+  // 2. Budhaditya Yoga
+  if (sunR === mercR) {
+    yogas.push({
+      title: "බුධ-ආදිත්‍ය යෝගය",
+      status: "බුද්ධි හා වෘත්තීය යෝගයකි",
+      desc: `${RASI_SI[sunR]} රාශියේ රවි සහ බුධ එක්ව සිටීම නිසා තියුණු විශ්ලේෂණ හැකියාව, කථිකත්වය, කළමනාකරණ දක්ෂතාව සහ උසස් අධ්‍යාපන/වෘත්තීය ජයග්‍රහණ ලැබේ.`
+    });
+  }
+
+  // 3. Pancha Mahapurusha Yogas
+  const mpNames = {
+    "කුජ": ["රුචක පංච මහා පුරුෂ යෝගය", "ධෛර්යය, පරිපාලන බලය, දේපළ ලාභ සහ අභියෝග ජය ගැනීමේ ශක්තිය ලබා දේ."],
+    "බුධ": ["භද්‍ර පංච මහා පුරුෂ යෝගය", "උසස් බුද්ධිය, ව්‍යාපාරික ඥානය, සන්නිවේදන කුසලතාව සහ ධන ලාභ හිමි කර දේ."],
+    "ගුරු": ["හංස පංච මහා පුරුෂ යෝගය", "ධාර්මික බව, ප්‍රඥාව, ගෞරවනීය තනතුරු සහ සැපවත් ජීවිතයක් උදා කර දේ."],
+    "ශුක්‍ර": ["මාලව්‍ය පංච මහා පුරුෂ යෝගය", "කලාත්මක හැකියාව, සුඛෝපභෝගී දිවිය, වාහන/නිවාස ලාභ සහ ප්‍රීතිමත් විවාහ දිවියක් ගෙන දේ."],
+    "ශනි": ["ශශ පංච මහා පුරුෂ යෝගය", "දැඩි කැපවීමෙන් ඉහළම තනතුරු වලට යාම, සේවක පිරිස් පාලනය සහ ස්ථාවර දියුණුව ලබා දේ."]
+  };
+  Object.keys(mpNames).forEach(p => {
+    const hFromLagna = ((planetsData[p].rasiIdx - lagR + 12) % 12) + 1;
+    const isOwnOrExalt = OWN_RASIS[p].includes(planetsData[p].rasiIdx) || EXALT_RASI[p] === planetsData[p].rasiIdx;
+    if ([1, 4, 7, 10].includes(hFromLagna) && isOwnOrExalt) {
+      yogas.push({
+        title: mpNames[p][0],
+        status: `${p} ග්‍රහයා ${hFromLagna} කේන්ද්‍රයේ බලවත්ව`,
+        desc: mpNames[p][1]
+      });
+    }
+  });
+
+  // 4. Dhana & Lakshmi Yogas (2, 5, 9, 11 lords connection)
+  const l2 = RASI_LORDS[(lagR + 1) % 12];
+  const l11 = RASI_LORDS[(lagR + 10) % 12];
+  if (planetsData[l2] && planetsData[l11] && planetsData[l2].rasiIdx === planetsData[l11].rasiIdx) {
+    yogas.push({
+      title: "මහා ධන යෝගය (2 හා 11 අධිපති සංයෝගය)",
+      status: "ආර්ථික සමෘද්ධි යෝගයකි",
+      desc: `ධනස්ථානාධිපති (${l2}) සහ ලාභස්ථානාධිපති (${l11}) එක් රාශියක සංයෝග වීම නිසා ජීවිතයේ මැද භාගය වන විට ස්ථාවර ධනයක් සහ බහුවිධ ආදායම් මාර්ග ගොඩනැගේ.`
+    });
+  }
+
+  // 5. Neechabhanga Raja Yoga
+  Object.keys(DEBIL_RASI).forEach(p => {
+    if (planetsData[p].rasiIdx === DEBIL_RASI[p]) {
+      const debilLord = RASI_LORDS[DEBIL_RASI[p]];
+      const hDebilLord = ((planetsData[debilLord].rasiIdx - lagR + 12) % 12) + 1;
+      if ([1, 4, 7, 10].includes(hDebilLord)) {
+        yogas.push({
+          title: `${p} නීච භංග රාජ යෝගය`,
+          status: "බාධක මැදින් නැගී සිටින යෝගයකි",
+          desc: `${p} ග්‍රහයා නීච වුවද එම රාශි අධිපති (${debilLord}) කේන්ද්‍රස්ථානගත වීමෙන් නීචත්වය භංග වී මුල් කාලයේ දුෂ්කරතා වලින් පසු විශාල දියුණුවක් ලබා දේ.`
+        });
+      }
+    }
+  });
+
+  if (yogas.length === 0) {
+    yogas.push({
+      title: `${lagnaKP.rasiName} ලග්න සමබර ග්‍රහ පිහිටීම`,
+      status: "මධ්‍යස්ථ හා ක්‍රියාශීලී යෝගයකි",
+      desc: `විශේෂ කේන්ද්‍ර දෝෂ වලින් තොරව ග්‍රහයන් විසිරී සිටීම නිසා තම උත්සාහය, කැපවීම සහ වත්මන් දශා අධිපතීන්ගේ බලය මත ක්‍රමානුකූල දියුණුවක් අත්කර ගත හැක.`
+    });
+  }
+
+  // ==========================================================================
+  // CURRENT APALA & TRANSIT DETECTOR (2026 Transit: Saturn in Pisces [11], Rahu in Aquarius [10])
+  // ==========================================================================
+  const saturnTransitRasi = 11; // 2026 Saturn in Meena (Pisces)
+  const saturnFromMoon = ((saturnTransitRasi - moonR + 12) % 12) + 1;
+  const saturnFromLagna = ((saturnTransitRasi - lagR + 12) % 12) + 1;
+
+  if ([12, 1, 2].includes(saturnFromMoon)) {
+    const phase = saturnFromMoon === 12 ? "පළමු අදියර (වැය ඒරාෂ්ටකය)" : saturnFromMoon === 1 ? "දෙවන අදියර (ජන්ම ඒරාෂ්ටකය - තීරණාත්මක කාලය)" : "අවසන් අදියර (පාද ඒරාෂ්ටකය)";
+    apalas.push({
+      title: `සෙනසුරු ඒරාෂ්ටක අපලය — ${phase}`,
+      severity: "අවධානය යොමු කළ යුතුයි",
+      detail: `2026 වසරේ ගෝචර සෙනසුරු මීන රාශියේ ගමන් කිරීම ඔබගේ ජන්ම චන්ද්‍රයාගෙන් (${RASI_SI[moonR]}) ${saturnFromMoon} වැන්නේ සිදු වේ. මෙම කාලයේදී අනවශ්‍ය වියදම්, මානසික පීඩනය, රැකියා/පදිංචි ස්ථාන වෙනස්වීම් සහ කටයුතු ප්‍රමාද වීම් ඇති විය හැක.`,
+      remedy: "සෙනසුරාදා දිනවල බෝධි පූජා පැවැත්වීම, නිල් මල් පූජා කිරීම, අසරණ වැඩිහිටියන්ට/ආබාධිතයන්ට ආහාර හෝ ඖෂධ දන්දීම සහ කළු/තද නිල් වර්ණ භාවිතය අවම කිරීම ඉතා සුබදායකය."
+    });
+  } else if (saturnFromMoon === 8) {
+    apalas.push({
+      title: "අෂ්ටම සෙනසුරු ඒරාෂ්ටක අපලය (චන්ද්‍රයාගෙන් 8 වැන්නේ)",
+      severity: "ප්‍රවේශම් විය යුතු කාලයකි",
+      detail: `ගෝචර සෙනසුරු ජන්ම චන්ද්‍රයාගෙන් 8 වන භාවයේ ගමන් කරන බැවින් හදිසි බාධක, සෞඛ්‍ය ගැටළු, ගමන් බිමන් වලදී ප්‍රවේශම් වීම සහ මූල්‍ය අවදානම් ගැනීමෙන් වැළකීම අවශ්‍ය වේ.`,
+      remedy: "සෙනසුරාදා දිනවල විෂ්ණු දෙවියන්ට පින් අනුමෝදන් කර බෝධි පූජා පැවැත්වීම සහ රාත්‍රී ගමන් බිමන් වලදී සැලකිලිමත් වීම සුදුසුය."
+    });
+  } else if ([6, 8, 12].includes(saturnFromLagna)) {
+    apalas.push({
+      title: `ලග්න ගෝචර සෙනසුරු බලපෑම (ලග්නයෙන් ${saturnFromLagna} වැන්නේ)`,
+      severity: "මධ්‍යස්ථ අපල තත්ත්වයකි",
+      detail: `ගෝචර සෙනසුරු ඔබගේ ලග්නයෙන් ${saturnFromLagna} වැන්නේ ගමන් කිරීම නිසා වෙහෙස මහන්සි වී වැඩ කිරීමට සිදුවීම සහ බලාපොරොත්තු වන ප්‍රතිඵල ප්‍රමාද වී ලැබීම සිදු වේ.`,
+      remedy: "සෙනසුරාදා දිනවල පහන් දල්වා බෝධි පූජා පැවැත්වීම සහ ඉවසීමෙන් කටයුතු කිරීම සුබදායකය."
+    });
+  }
+
+  // Current Dasha / Bhukti Apala Check
+  const md = currentDasha.md.lord;
+  const bh = currentDasha.bh?.lord || md;
+  const bhHouse = planetsData[bh]?.kpHouse || 1;
+  const bhSub = planetsData[bh]?.subLord || "-";
+  const isDusthana = [6, 8, 12].includes(bhHouse);
+
+  if (isDusthana || ["රාහු", "කේතු", "ශනි", "කුජ"].includes(bh)) {
+    apalas.push({
+      title: `වත්මන් ${md} මහ දශාව / ${bh} භුක්ති බලපෑම (${bhHouse} වන භාවය)`,
+      severity: isDusthana ? "දශා අපල අවධානය අවශ්‍යයි" : "මිශ්‍ර ඵලදායක කාලයකි",
+      detail: `දැනට ක්‍රියාත්මක වන ${bh} භුක්ති අධිපති කේන්දරයේ ${bhHouse} වන භාවයේ (${planetsData[bh]?.rasiName}) තැන්පත්ව ${bhSub} උප-අධිපති යටතේ ගමන් කරයි. ${isDusthana ? "6, 8, 12 යන දුෂ්ඨස්ථාන සම්බන්ධ වීම නිසා සෞඛ්‍යය, සතුරු කරදර හෝ අනවශ්‍ය වියදම් ගැන සැලකිලිමත් වන්න." : "මෙම කාලයේදී උත්සාහයෙන් කටයුතු කළහොත් අභියෝග ජයගත හැක."}`,
+      remedy: `${bh} ග්‍රහයාට අදාළ ශාන්තිකර්ම (රාහු/කේතු නම් බෝධි පූජා සහ පහන් 9/7 දැල්වීම; කුජ නම් කතරගම දෙවියන්ට පින් දීම; ශනි නම් විෂ්ණු දෙවියන්ට පින් දීම) සිදු කරන්න.`
+    });
+  }
+
+  // Kuja Dosha Check
+  if ([1, 2, 4, 7, 8, 12].includes(marsH)) {
+    apalas.push({
+      title: `කුජ දෝෂ තත්ත්වය (කුජ ${marsH} වන භාවයේ)`,
+      severity: "විවාහ පොරොන්දම් වලදී සැලකිය යුතුයි",
+      detail: `කුජ ග්‍රහයා කේන්දරයේ ${marsH} වන භාවයේ පිහිටා ඇති බැවින් කේන්ති යාම පාලනය කර ගැනීමටත්, විවාහයේදී ගැළපෙන කේන්දරයක් තෝරා ගැනීමටත් සැලකිලිමත් වන්න.`,
+      remedy: "අඟහරුවාදා දිනවල රතු මල් පූජා කර බෝධි පූජා පැවැත්වීම සුබදායකය."
+    });
+  }
+
+  if (apalas.length === 0) {
+    apalas.push({
+      title: "ප්‍රබල ග්‍රහ අපල වලින් තොර සුබ කාල වකවානුවකි",
+      severity: "සාමාන්‍ය / සුබදායකයි",
+      detail: "දැනට ඔබට සෙනසුරු ඒරාෂ්ටක හෝ දරුණු දශා අපල තත්ත්වයක් නොපෙන්වයි. ඔබේ උත්සාහය සහ නිවැරදි සැලසුම් මත ඉදිරි කටයුතු සාර්ථක කරගත හැක.",
+      remedy: "දිනපතා මෛත්‍රී භාවනාව සහ තම ආගමික වතාවත් වල නිරත වීමෙන් සුබ ඵල තවත් වර්ධනය වේ."
+    });
+  }
+
+  return { yogas, apalas };
+}
+
+// ============================================================================
+// MASTER CALCULATE & RENDER
+// ============================================================================
 function calculateAll() {
   const name = document.getElementById("personName").value.trim() || "ජන්මියා";
   const dateStr = document.getElementById("birthDate").value;
@@ -450,6 +641,16 @@ function calculateAll() {
     cursor = end;
   }
 
+  const now = new Date();
+  let curMD = mahadashas[0], curBH = curMD.bhuktis[0];
+  mahadashas.forEach((md, idx) => {
+    if (now >= md.start && now <= md.end) {
+      curMD = md; SELECTED_MD_IDX = idx;
+      md.bhuktis.forEach((bh, bIdx) => { if (now >= bh.start && now <= bh.end) { curBH = bh; SELECTED_BH_IDX = bIdx; } });
+    }
+  });
+  const currentDasha = { md: curMD, bh: curBH };
+
   const sav = new Array(12).fill(28);
   Object.values(planetsData).forEach(p => { sav[p.rasiIdx] += 2; sav[(p.rasiIdx + 6) % 12] -= 1; });
   const shadbala = {};
@@ -466,7 +667,13 @@ function calculateAll() {
     dayLord: weekdays[birthDateUTC.getUTCDay()]
   };
 
-  APP_STATE = { name, dateStr, timeStr, cityName, effTz, ayanType, ayanamsa, planetsData, lagnaKP, cuspsData, significators, mahadashas, sav, shadbala, panchanga };
+  const { yogas, apalas } = analyzeYogasAndApala(planetsData, lagnaKP, cuspsData, currentDasha);
+
+  APP_STATE = {
+    name, dateStr, timeStr, cityName, effTz, ayanType, ayanamsa,
+    planetsData, lagnaKP, cuspsData, significators, mahadashas, currentDasha,
+    sav, shadbala, panchanga, yogas, apalas
+  };
   renderAllUI();
 }
 
@@ -495,11 +702,32 @@ function renderAllUI() {
     return `<div class="flex justify-between py-1 px-2 border-b border-slate-800/50"><span class="font-bold text-amber-300">${p}</span><span>${d.rasiName} ${formatDMS(d.degInRasi)}</span><span class="text-slate-400">Sub: ${d.subLord}</span></div>`;
   }).join("");
 
-  const marsH = s.planetsData["කුජ"].kpHouse;
-  document.getElementById("yogasList").innerHTML = `
-    <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">✦ ${s.lagnaKP.rasiName} ලග්නය</span>
-    <span class="px-2 py-0.5 rounded-full ${[1,2,4,7,8,12].includes(marsH) ? "bg-rose-500/10 border-rose-500/30 text-rose-300" : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"}">${[1,2,4,7,8,12].includes(marsH) ? `⚠ කුජ ${marsH} භාවයේ` : "✦ කුජ දෝෂ රහිතයි"}</span>
-  `;
+  // Quick Yogas & Apala Badges
+  const yBadges = s.yogas.map(y => `<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">✦ ${y.title.split(" ")[0]} යෝගය</span>`);
+  const aBadges = s.apalas.map(a => `<span class="px-2 py-0.5 rounded-full ${a.title.includes("තොර") ? "bg-sky-500/10 border-sky-500/30 text-sky-300" : "bg-rose-500/15 border-rose-500/35 text-rose-300"}">🛡️ ${a.title.split("—")[0]}</span>`);
+  document.getElementById("yogasList").innerHTML = [...yBadges, ...aBadges].join("");
+
+  // Detailed Yogas & Apala Tab Cards
+  document.getElementById("apalaDetailedCards").innerHTML = s.apalas.map(a => `
+    <div class="bg-slate-950 border ${a.title.includes("තොර") ? "border-emerald-500/30" : "border-rose-500/40"} rounded-xl p-3.5 space-y-2">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <span class="font-bold text-sm ${a.title.includes("තොර") ? "text-emerald-400" : "text-rose-400"}">${a.title}</span>
+        <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300">${a.severity}</span>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">${a.detail}</p>
+      <div class="bg-slate-900/90 border border-amber-500/25 rounded-lg p-2.5 text-xs text-amber-200">
+        <b>🙏 නිර්දේශිත ශාන්තිකර්ම හා පිළිවෙත්:</b> ${a.remedy}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("yogaDetailedCards").innerHTML = s.yogas.map(y => `
+    <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
+      <div class="font-bold text-sm text-emerald-400">✦ ${y.title}</div>
+      <div class="text-[11px] text-amber-300">${y.status}</div>
+      <p class="text-xs text-slate-300 leading-relaxed">${y.desc}</p>
+    </div>
+  `).join("");
 
   document.getElementById("kpPlanetTable").innerHTML = Object.keys(s.planetsData).map(p => {
     const d = s.planetsData[p];
@@ -522,16 +750,7 @@ function renderAllUI() {
     `<div><div class="flex justify-between text-xs mb-1"><span>${p}</span><span class="text-amber-300">${val} Rupas</span></div><div class="w-full h-2 bg-slate-950 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.min(100, val * 11)}%"></div></div></div>`
   ).join("");
 
-  const now = new Date();
-  let curMD = s.mahadashas[0], curBH = curMD.bhuktis[0];
-  s.mahadashas.forEach((md, idx) => {
-    if (now >= md.start && now <= md.end) {
-      curMD = md; SELECTED_MD_IDX = idx;
-      md.bhuktis.forEach((bh, bIdx) => { if (now >= bh.start && now <= bh.end) { curBH = bh; SELECTED_BH_IDX = bIdx; } });
-    }
-  });
-  s.currentDasha = { md: curMD, bh: curBH };
-  document.getElementById("currentDashaBanner").textContent = `වත්මන් දශාව: ${curMD.lord} මහ දශාව → ${curBH?.lord} භුක්තිය`;
+  document.getElementById("currentDashaBanner").textContent = `වත්මන් දශාව: ${s.currentDasha.md.lord} මහ දශාව → ${s.currentDasha.bh?.lord} භුක්තිය`;
   renderDashaCols();
   resetChat();
 }
@@ -539,17 +758,30 @@ function renderAllUI() {
 function renderKundaliChart(type) {
   CURRENT_CHART = type;
   const s = APP_STATE;
-  const titles = { D1: "ලග්න කේන්දර සටහන (D1)", D9: "නවාංශක කේන්දර සටහන (D9)", KP: "KP Placidus භාව කේන්දරය" };
+  const titles = {
+    D1: "ලග්න කේන්දර සටහන (D1)",
+    D9: "නවාංශක කේන්දර සටහන (D9 - විවාහය හා අභ්‍යන්තර බලය)",
+    KP: "KP Placidus භාව කේන්දරය",
+    D10: "දශාංශක කේන්දරය (D10 - වෘත්තීය හා රාජ්‍ය බලය)"
+  };
   document.getElementById("chartTitle").textContent = titles[type] || titles.D1;
 
   const getD9 = lon => (Math.floor(lon / 30) * 9 + Math.floor((lon % 30) / (30 / 9))) % 12;
+  const getD10 = lon => {
+    const r = Math.floor(lon / 30), part = Math.floor((lon % 30) / 3);
+    return ((r % 2 === 0 ? r : (r + 8) % 12) + part) % 12;
+  };
+
   const cells = Array.from({ length: 12 }, () => []);
-  const lagIdx = type === "D9" ? getD9(s.lagnaKP.lon) : s.lagnaKP.rasiIdx;
+  let lagIdx = s.lagnaKP.rasiIdx;
+  if (type === "D9") lagIdx = getD9(s.lagnaKP.lon);
+  if (type === "D10") lagIdx = getD10(s.lagnaKP.lon);
   cells[lagIdx].push(`<span class="text-amber-400 font-bold">ලග්</span>`);
 
   Object.keys(s.planetsData).forEach(p => {
     let idx = s.planetsData[p].rasiIdx;
     if (type === "D9") idx = getD9(s.planetsData[p].lon);
+    if (type === "D10") idx = getD10(s.planetsData[p].lon);
     if (type === "KP") idx = (lagIdx + s.planetsData[p].kpHouse - 1) % 12;
     cells[idx].push(`<span>${p}</span>`);
   });
@@ -582,7 +814,7 @@ function addMsg(role, html) {
   const box = document.getElementById("chatMessages");
   const d = document.createElement("div");
   d.className = `flex ${role === "user" ? "justify-end" : "justify-start"}`;
-  d.innerHTML = `<div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${role === "user" ? "bg-amber-500 text-slate-950 font-semibold" : "bg-slate-900 border border-slate-800 text-slate-200"}">${html}</div>`;
+  d.innerHTML = `<div class="max-w-[92%] rounded-2xl px-4 py-3 text-xs sm:text-[13px] leading-relaxed ${role === "user" ? "bg-amber-500 text-slate-950 font-semibold" : "bg-slate-900 border border-slate-800 text-slate-200"}">${html}</div>`;
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
 }
@@ -590,7 +822,13 @@ function addMsg(role, html) {
 function resetChat() {
   if (!APP_STATE) return;
   document.getElementById("chatMessages").innerHTML = "";
-  addMsg("ai", `ආයුබෝවන් <b>${APP_STATE.name}</b>! 🙏 ඔබගේ <b>${APP_STATE.lagnaKP.rasiName} ලග්න</b> කේන්දරය (Sub-Lord: <b>${APP_STATE.lagnaKP.subLord}</b>, නැකත: <b>${APP_STATE.panchanga.nakshatra}</b>) සහ වත්මන් <b>${APP_STATE.currentDasha.md.lord} - ${APP_STATE.currentDasha.bh?.lord}</b> දශාව ගණනය කර අවසන්. ඔබේ ඕනෑම ප්‍රශ්නයක් පහතින් අසන්න.`);
+  const yCount = APP_STATE.yogas.length;
+  const aSummary = APP_STATE.apalas[0]?.title || "-";
+  addMsg("ai", `ආයුබෝවන් <b>${APP_STATE.name}</b>! 🙏 ඔබගේ <b>${APP_STATE.lagnaKP.rasiName} ලග්න</b> කේන්දරය (Sub-Lord: <b>${APP_STATE.lagnaKP.subLord}</b>, නැකත: <b>${APP_STATE.panchanga.nakshatra}</b>) ගණනය කර අවසන්.<br>
+  • <b>හඳුනාගත් විශේෂ යෝග:</b> ${APP_STATE.yogas.map(y => y.title).join(", ")}<br>
+  • <b>වත්මන් අපල තත්ත්වය:</b> ${aSummary}<br>
+  • <b>වත්මන් දශාව:</b> ${APP_STATE.currentDasha.md.lord} මහ දශාව / ${APP_STATE.currentDasha.bh?.lord} භුක්තිය<br><br>
+  ඉහත <b>"📜 සම්පූර්ණ ජීවිත පලාපල වාර්තාව"</b> බොත්තම ඔබා දීර්ඝ විග්‍රහයක් ලබාගන්න, නැතහොත් ඔබේ ප්‍රශ්නය අසන්න.`);
 }
 
 function askQuick(txt) {
@@ -598,11 +836,15 @@ function askQuick(txt) {
   sendQuestion();
 }
 
+function generateFullLifeReport() {
+  askQuick("මගේ සම්පූර්ණ ජීවිත පලාපල වාර්තාව (1. පෞරුෂය හා ලග්න බලය, 2. හඳුනාගත් විශේෂ යෝග හා ඒවායේ ඵල, 3. දැනට පවතින ග්‍රහ අපල තත්ත්වයන් හා ශාන්තිකර්ම, 4. රැකියාව, ව්‍යාපාර හා ධන යෝග, 5. විවාහය හා පවුල් ජීවිතය, 6. ඉදිරි වසර 3 දශා පලාපල) ඉතා දීර්ඝව, පැහැදිලිව සහ කරුණු සහිතව විග්‍රහ කර දෙන්න.");
+}
+
 function buildDeepKPContext() {
   const s = APP_STATE;
   const planets = Object.keys(s.planetsData).map(p => {
     const d = s.planetsData[p];
-    return `${p}: ${d.rasiName} (KP House ${d.kpHouse}, Star: ${d.starLord}, Sub: ${d.subLord}, SubSub: ${d.subSubLord})`;
+    return `${p}: ${d.rasiName} (KP House ${d.kpHouse}, Nakshatra: ${d.nakName}, Star: ${d.starLord}, Sub: ${d.subLord}, SubSub: ${d.subSubLord})`;
   }).join("\n");
 
   const cusps = s.cuspsData.map(c =>
@@ -613,9 +855,14 @@ function buildDeepKPContext() {
     `H${sig.house}: A=[${sig.A.join(",") || "-"}] B=[${sig.B.join(",") || "-"}] C=[${sig.C.join(",") || "-"}] D=[${sig.D.join(",")}]`
   ).join("\n");
 
+  const yogasStr = s.yogas.map(y => `- ${y.title}: ${y.desc}`).join("\n");
+  const apalaStr = s.apalas.map(a => `- ${a.title} (${a.severity}): ${a.detail} | Remedy: ${a.remedy}`).join("\n");
+
   return `Name: ${s.name} | Birth: ${s.dateStr} ${s.timeStr} (${s.cityName})
 Lagna: ${s.lagnaKP.rasiName} (Sub: ${s.lagnaKP.subLord}) | Moon: ${s.panchanga.rasi}, ${s.panchanga.nakshatra}
 Current Dasha: ${s.currentDasha.md.lord} Mahadasha -> ${s.currentDasha.bh?.lord} Bhukti (until ${s.currentDasha.bh ? s.currentDasha.bh.end.toISOString().split("T")[0] : "-"})
+DETECTED YOGAS:\n${yogasStr}
+CURRENT APALA & TRANSITS (2026):\n${apalaStr}
 PLANETS:\n${planets}
 KP CUSPS:\n${cusps}
 KP SIGNIFICATORS:\n${sigs}`;
@@ -628,26 +875,34 @@ function generateDetailedOfflineKP(q) {
   const bh = s.currentDasha.bh?.lord || md;
   const bhEnd = s.currentDasha.bh ? s.currentDasha.bh.end.toISOString().split("T")[0] : "-";
 
-  const getHouseSummary = (hNum) => {
-    const c = s.cuspsData[hNum - 1];
-    const sig = s.significators[hNum - 1];
-    const subPlanet = s.planetsData[c.subLord];
-    const allSigs = [...new Set([...sig.A, ...sig.B, ...sig.C, ...sig.D])].join(", ");
-    return `• <b>${hNum} වන භාවය (${HOUSE_MEANINGS[hNum - 1]}):</b> ${c.rasiName} රාශිය | නැකත් අධිපති: <b>${c.starLord}</b> | <b>Sub-Lord: ${c.subLord}</b><br>` +
-           `• <b>${c.subLord} පිහිටීම:</b> කේන්දරයේ <b>${subPlanet ? subPlanet.kpHouse + " වන භාවයේ" : "ලග්නයේ"}</b> තැන්පත්ව <b>${subPlanet ? subPlanet.starLord : s.lagnaKP.starLord}</b> ගේ නැකතේ ගමන් කරයි.<br>` +
-           `• <b>${hNum} භාවයේ නිවේදක ග්‍රහයන්:</b> ${allSigs}`;
-  };
+  const yogaHTML = s.yogas.map(y => `• <b>${y.title}:</b> ${y.desc}`).join("<br>");
+  const apalaHTML = s.apalas.map(a => `• <b>${a.title} (${a.severity}):</b> ${a.detail}<br><i>🙏 ශාන්තිකර්මය: ${a.remedy}</i>`).join("<br><br>");
 
-  if (text.includes("රැකියා") || text.includes("ව්‍යාපාර") || text.includes("job") || text.includes("10")) {
-    return `💼 <b>වෘත්තීය සහ ව්‍යාපාර KP Sub-Lord විශ්ලේෂණය (6, 10, 11 භාව)</b><div class="mt-2 space-y-1">${getHouseSummary(10)}<br>${getHouseSummary(6)}<br><b>📌 පලාපල:</b> 10 වන භාවයේ Sub-Lord <b>${s.cuspsData[9].subLord}</b> වන අතර වත්මන් <b>${md} - ${bh}</b> දශාව (${bhEnd} දක්වා) තුළ 2, 6, 10, 11 නිවේදක ග්‍රහයන් ක්‍රියාත්මක වන විට වෘත්තීය දියුණුව සැලසේ.</div>`;
+  if (text.includes("සම්පූර්ණ") || text.includes("වාර්තාව") || text.includes("full")) {
+    return `<div class="space-y-3">
+      <div class="text-sm font-bold text-amber-400 border-b border-slate-800 pb-1">📜 ${s.name} ගේ සම්පූර්ණ KP හා වේදීය ජීවිත පලාපල වාර්තාව</div>
+      <div><b class="text-amber-300">1. පෞරුෂය හා ලග්න බලය:</b> ඔබ උපත ලබා ඇත්තේ <b>${s.lagnaKP.rasiName}</b> ලග්නයෙන් සහ <b>${s.panchanga.nakshatra}</b> නැකතෙනි. ලග්නයේ KP Sub-Lord වන <b>${s.lagnaKP.subLord}</b> ග්‍රහයා කේන්දරයේ ${s.planetsData[s.lagnaKP.subLord]?.kpHouse || 1} වන භාවයේ සිටින බැවින් ඔබ තුළ ස්වාධීන චින්තනය, කළමනාකරණ හැකියාව සහ ඉලක්ක කරා යාමේ ශක්තිය පවතී.</div>
+      <div><b class="text-emerald-400">2. විශේෂ ග්‍රහ යෝග හා ඒවායේ ඵල:</b><br>${yogaHTML}</div>
+      <div><b class="text-rose-400">3. දැනට පවතින ග්‍රහ අපල තත්ත්වයන් හා ශාන්තිකර්ම:</b><br>${apalaHTML}</div>
+      <div><b class="text-sky-400">4. රැකියාව, ව්‍යාපාර හා ධන යෝග (2, 6, 10, 11 භාව):</b> 10 වන කර්මස්ථානයේ Sub-Lord <b>${s.cuspsData[9].subLord}</b> වන අතර 11 වන ලාභස්ථානයේ Sub-Lord <b>${s.cuspsData[10].subLord}</b> වේ. වත්මන් <b>${md} - ${bh}</b> දශා කාලය (${bhEnd} දක්වා) තුළ 2, 6, 10, 11 නිවේදක ග්‍රහයන්ගේ අන්තර් දශා ක්‍රියාත්මක වන විට වෘත්තීය උසස්වීම් සහ ආදායම් වර්ධනය සිදු වේ.</div>
+      <div><b class="text-pink-400">5. විවාහය හා පවුල් ජීවිතය (2, 7, 11 භාව):</b> 7 වන භාවයේ Sub-Lord <b>${s.cuspsData[6].subLord}</b> ග්‍රහයා වේ. 2, 7, 11 භාව නිවේදකයන් බලවත් වන කාල වකවානු වලදී විවාහ හා පවුල් ජීවිතයේ ස්ථාවරත්වය සහ සතුට උදා වේ.</div>
+    </div>`;
   }
-  if (text.includes("විවාහ") || text.includes("ආදර") || text.includes("marriage") || text.includes("7")) {
-    return `💍 <b>විවාහය සහ සබඳතා KP Sub-Lord විශ්ලේෂණය (2, 7, 11 භාව)</b><div class="mt-2 space-y-1">${getHouseSummary(7)}<br>${getHouseSummary(11)}<br><b>📌 පලාපල:</b> 7 වන භාවයේ Sub-Lord <b>${s.cuspsData[6].subLord}</b> වන අතර 2, 7, 11 භාව නිවේදක ග්‍රහයන්ගේ අන්තර් දශා වලදී විවාහ කටයුතු ස්ථිර වේ.</div>`;
+
+  if (text.includes("අපල") || text.includes("ඒරාෂ්ටක") || text.includes("ශාන්තිකර්ම")) {
+    return `<div class="space-y-2"><div class="font-bold text-rose-400">🛡️ වත්මන් ග්‍රහ අපල හා ශාන්තිකර්ම විග්‍රහය</div><div>${apalaHTML}</div></div>`;
   }
-  if (text.includes("විදේශ") || text.includes("රට") || text.includes("foreign") || text.includes("12")) {
-    return `✈️ <b>විදේශ ගමන් හා පදිංචිය KP විශ්ලේෂණය (3, 9, 12 භාව)</b><div class="mt-2 space-y-1">${getHouseSummary(12)}<br>${getHouseSummary(9)}<br><b>📌 පලාපල:</b> 12 වන භාවයේ Sub-Lord <b>${s.cuspsData[11].subLord}</b> 3, 9, 12 භාව සමඟ සම්බන්ධ වන කාලයේ විදේශ ගමන් සාර්ථක වේ.</div>`;
+
+  if (text.includes("යෝග") || text.includes("yoga")) {
+    return `<div class="space-y-2"><div class="font-bold text-emerald-400">✨ ඔබේ ජන්ම පත්‍රයේ විශේෂ ග්‍රහ යෝග සහ ඵල</div><div>${yogaHTML}</div></div>`;
   }
-  return `⏳ <b>වත්මන් ${md} මහ දශාව / ${bh} භුක්ති විශ්ලේෂණය (${bhEnd} දක්වා)</b><div class="mt-2 space-y-1">• <b>ලග්න Sub-Lord:</b> ${s.lagnaKP.subLord} | <b>10 භාව Sub:</b> ${s.cuspsData[9].subLord} | <b>7 භාව Sub:</b> ${s.cuspsData[6].subLord}<br>• වත්මන් <b>${bh}</b> භුක්ති අධිපති කේන්දරයේ <b>${s.planetsData[bh]?.kpHouse || 1} වන භාවයේ</b> සිටිමින් <b>${s.planetsData[bh]?.starLord || "-"}</b> නැකතේ ගමන් කරයි.</div>`;
+
+  return `<div class="space-y-2">
+    <div class="font-bold text-amber-400">🔮 ගැඹුරු KP විශ්ලේෂණය (${s.lagnaKP.rasiName} ලග්නය)</div>
+    <div>• <b>වත්මන් දශාව:</b> ${md} මහ දශාව / ${bh} භුක්තිය (${bhEnd} දක්වා)</div>
+    <div>• <b>ප්‍රධාන Sub-Lords:</b> ලග්න (${s.lagnaKP.subLord}) | 10 භාවය (${s.cuspsData[9].subLord}) | 7 භාවය (${s.cuspsData[6].subLord}) | 11 භාවය (${s.cuspsData[10].subLord})</div>
+    <div>• <b>වත්මන් අපල තත්ත්වය:</b> ${s.apalas[0].title} — ${s.apalas[0].remedy}</div>
+  </div>`;
 }
 
 async function sendQuestion() {
@@ -660,19 +915,22 @@ async function sendQuestion() {
   const box = document.getElementById("chatMessages");
   const loader = document.createElement("div");
   loader.className = "flex justify-start";
-  loader.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2 text-xs text-amber-300 animate-pulse">🔮 KP Sub-Lords, ABCD නිවේදක සහ දශා සටහන් විශ්ලේෂණය කරමින් පවතී...</div>`;
+  loader.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs text-amber-300 animate-pulse">🔮 යෝග ඵල, වත්මන් අපල තත්ත්වයන්, KP Sub-Lords සහ දශා සටහන් ගැඹුරින් විශ්ලේෂණය කර දීර්ඝ පලාපල සකසමින් පවතී...</div>`;
   box.appendChild(loader);
   box.scrollTop = box.scrollHeight;
 
   const fullPrompt = `ඔබ ප්‍රවීණ ශ්‍රී ලාංකික වේදීය සහ ක්‍රිෂ්ණමූර්ති පද්ධති (KP System) ජ්‍යෝතිෂ්‍යවේදියෙකි.
-පහත KP කේන්දර දත්ත අනුව පරිශීලකයාගේ ප්‍රශ්නයට පැහැදිලි, ගැඹුරු සහ කරුණු සහිත පිළිතුරක් සිංහලෙන් ලබා දෙන්න:
-1. අදාළ භාවයේ (Cusp) Sub-Lord කවුද සහ ඔහු සිටින භාවය හා නැකත පැහැදිලි කරන්න.
-2. ABCD නිවේදක ග්‍රහයන් (Significators) අනුව සිද්ධිය ස්ථිර වන්නේදැයි පෙන්වන්න.
-3. වත්මන් මහ දශාව සහ භුක්තිය අනුව කාල වකවානු සහ ප්‍රායෝගික උපදෙස්/ශාන්තිකර්ම දෙන්න.
+පහත ජන්ම පත්‍රයේ KP Sub-Lords, ABCD නිවේදක ග්‍රහයන්, හඳුනාගත් ග්‍රහ යෝග සහ වත්මන් ග්‍රහ අපල තත්ත්වයන් පදනම් කරගෙන පරිශීලකයාගේ ප්‍රශ්නයට **ඉතා දීර්ඝ, සවිස්තරාත්මක, කරුණු සහිත සහ ප්‍රායෝගික පිළිතුරක්** සිංහලෙන් ලබා දෙන්න.
+
+ඔබේ පිළිතුර තුළ අනිවාර්යයෙන්ම පහත කරුණු පැහැදිලිව විස්තර කරන්න:
+1. අදාළ භාවයේ (Cusp) Sub-Lord, ඔහු සිටින භාවය, නැකත සහ ABCD නිවේදක ග්‍රහයන් ක්‍රියාත්මක වන ආකාරය.
+2. කේන්දරයේ යෙදී ඇති විශේෂ ග්‍රහ යෝග සහ ඒවායින් ලැබෙන ඵල.
+3. දැනට පවතින ග්‍රහ අපල තත්ත්වයන් (සෙනසුරු ඒරාෂ්ටක, දශා අපල, කුජ දෝෂ ආදිය) සහ ඒවා සමනය කර ගැනීමට කළ යුතු නිවැරදි ශාන්තිකර්ම.
+4. වත්මන් මහ දශාව සහ භුක්තිය අනුව ඉදිරි කාල වකවානු පිළිබඳ නිශ්චිත මඟපෙන්වීම.
 
 ${buildDeepKPContext()}
 
-ප්‍රශ්නය: ${q}`;
+පරිශීලකයාගේ ප්‍රශ්නය: ${q}`;
 
   try {
     const res = await fetch("/api/chat", {
@@ -683,7 +941,10 @@ ${buildDeepKPContext()}
     if (!res.ok) throw new Error("API error");
     const data = await res.json();
     loader.remove();
-    const reply = (data.reply || data.text || data.message || "").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    const reply = (data.reply || data.text || data.message || "")
+      .replace(/### (.*)/g, "<div class='font-bold text-amber-400 text-sm mt-2'>$1</div>")
+      .replace(/\*\*(.*?)\*\*/g, "<b class='text-amber-200'>$1</b>")
+      .replace(/\n/g, "<br>");
     addMsg("ai", reply);
   } catch (err) {
     loader.remove();
