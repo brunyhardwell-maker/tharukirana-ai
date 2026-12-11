@@ -1,345 +1,352 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>නේකත් මණ්ඩල | KP & වේදීය ජ්‍යෝතිෂ්‍ය පද්ධතිය</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; background: radial-gradient(circle at 20% 30%, #1a1a2e, #16213e, #0f0f1f); min-height: 100vh; }
-        .glass-card { background: rgba(25, 30, 50, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 215, 0, 0.15); border-radius: 1.5rem; box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 0, 0.1) inset; }
-        .gold-accent { color: #f5d742; text-shadow: 0 0 10px rgba(245, 215, 66, 0.5); }
-        .btn-primary { background: linear-gradient(135deg, #ffd966, #ffb347); color: #0f0f1f; transition: all 0.2s ease; font-weight: 600; border: none; cursor: pointer; }
-        .btn-primary:hover:not(:disabled) { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); transform: translateY(-2px); }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-        .input-astro { background: rgba(10, 12, 20, 0.8); border: 1px solid #3f4460; color: #f0f0f0; transition: all 0.2s; }
-        .input-astro:focus { outline: none; border-color: #ffd966; box-shadow: 0 0 12px rgba(255, 215, 0, 0.4); }
-        .nav-tab { transition: all 0.2s; border-bottom: 2px solid transparent; background: none; border-top: none; border-left: none; border-right: none; cursor: pointer; color: #9ca3af; }
-        .nav-tab:hover { color: #ffd966; }
-        .nav-tab.active { color: #ffd966; border-bottom-color: #ffd966; }
-        .msg-user { background: linear-gradient(135deg, #2a2f4a, #1b1e33); border: 1px solid #3f4460; }
-        .msg-ai { background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,179,71,0.04)); border: 1px solid rgba(255,215,0,0.25); }
-        .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd966; animation: blink 1.4s infinite both; }
-        .typing-dot:nth-child(2) { animation-delay: .2s; }
-        .typing-dot:nth-child(3) { animation-delay: .4s; }
-        @keyframes blink { 0%,80%,100%{opacity:.2;} 40%{opacity:1;} }
-        .chart-cell { aspect-ratio: 1; background: rgba(15, 17, 31, 0.8); border: 1px solid #3f4460; border-radius: 0.5rem; padding: 0.25rem; font-size: 0.65rem; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.2s; }
-        .chart-cell:hover { border-color: #ffd966; background: rgba(255, 215, 0, 0.08); }
-        .chat-scroll::-webkit-scrollbar { width: 4px; }
-        .chat-scroll::-webkit-scrollbar-thumb { background: #ffd966; border-radius: 10px; }
-        .chat-scroll::-webkit-scrollbar-track { background: #1e1e2f; }
-        .hidden { display: none !important; }
-        .fade-in { animation: fadeIn 0.4s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>නැකැත් මඬල AI — ගැඹුරු ජ්‍යෝතිෂ්‍ය හා ක්‍රිෂ්ණමූර්ති (KP) විශ්ලේෂණ පද්ධතිය</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    background-color: #0b0f19;
+    color: #e2e8f0;
+  }
+  .serif-si {
+    font-family: 'Noto Serif Sinhala', serif;
+  }
+  .kundali-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    aspect-ratio: 1 / 1;
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+    border: 2px solid #d97706;
+    background: #131a2a;
+    position: relative;
+  }
+  .k-cell {
+    border: 1px solid rgba(217, 119, 6, 0.45);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-height: 85px;
+    transition: background 0.2s;
+  }
+  .k-cell:hover { background: rgba(217, 119, 6, 0.08); }
+  .k-center {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 1px solid rgba(217, 119, 6, 0.55);
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+  }
+  .k-lagna {
+    background: rgba(245, 158, 11, 0.14);
+    box-shadow: inset 0 0 0 1.5px #f59e0b;
+  }
+  .diag-tl::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
+    pointer-events: none;
+  }
+  .diag-tr::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom left, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
+    pointer-events: none;
+  }
+  .diag-bl::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top right, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
+    pointer-events: none;
+  }
+  .diag-br::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top left, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
+    pointer-events: none;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: #0f172a; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .no-print { display: none !important; }
+    .print-area { width: 100% !important; max-width: 100% !important; background: #fff !important; color: #000 !important; border: none !important; }
+    .kundali-grid { background: #fff !important; border-color: #000 !important; }
+    .k-cell { border-color: #333 !important; color: #000 !important; }
+    .k-center { background: #f8fafc !important; color: #000 !important; }
+  }
+</style>
 </head>
-<body class="text-gray-100 flex items-center justify-center p-3 md:p-6">
-    <div class="glass-card w-full max-w-6xl p-4 md:p-8 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20">
-            <i class="fas fa-star absolute text-[#ffd966] text-[8px] top-5 left-[10%]"></i>
-            <i class="fas fa-star absolute text-[#ffd966] text-[6px] top-20 left-[25%]"></i>
-            <i class="fas fa-star absolute text-[#ffd966] text-[10px] top-12 left-[70%]"></i>
-            <i class="fas fa-star absolute text-[#ffd966] text-[5px] top-32 left-[85%]"></i>
+<body class="min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="bg-slate-900/90 border-b border-amber-500/25 sticky top-0 z-30 backdrop-blur no-print">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg shadow-amber-500/20">
+        ☸
+      </div>
+      <div>
+        <h1 class="serif-si text-xl font-bold text-amber-400 tracking-wide">නැකැත් මඬල AI</h1>
+        <p class="text-xs text-slate-400">වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති පද්ධතිය (KP 249 Sub-Lords) • AI විශ්ලේෂණය</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="ayanamsaBadge" class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">KP New Ayanamsa</span>
+      <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
+        <span>🖨️</span> කේන්දර පිටපත / PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Layout -->
+<main class="max-w-7xl mx-auto w-full px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+
+  <!-- Left Panel: Birth Data Input & Panchanga -->
+  <aside class="lg:col-span-4 space-y-4 no-print">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+      <h2 class="serif-si text-base font-bold text-amber-400 mb-3 flex items-center gap-2">
+        <span>📜</span> ජන්ම දත්ත ඇතුළත් කරන්න
+      </h2>
+      <form id="birthForm" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">නම (විකල්ප)</label>
+          <input type="text" id="personName" value="ජන්මියා" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
         </div>
-
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 border-b border-[#2a2f4a] pb-4">
-            <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center shadow-lg shadow-[#ffd966]/20">
-                    <i class="fas fa-star text-black text-xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
-                        <span class="gold-accent">නේකත් මණ්ඩල</span>
-                    </h1>
-                    <p class="text-xs md:text-sm text-gray-400 tracking-wide">KP & වේදීය ජ්‍යෝතිෂ්‍ය පද්ධතිය</p>
-                </div>
-            </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">උපන් දිනය</label>
+            <input type="date" id="birthDate" value="1995-03-07" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">උපන් වේලාව (තත්පර සමඟ)</label>
+            <input type="time" id="birthTime" step="1" value="11:30:00" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          </div>
         </div>
-
-        <div class="flex gap-4 mb-5 overflow-x-auto chat-scroll pb-1">
-            <button class="nav-tab active px-3 py-2 text-sm font-medium whitespace-nowrap" data-tab="dashboard">
-                <i class="fas fa-th-large mr-1"></i> ප්‍රධාන පුවරුව
-            </button>
-            <button class="nav-tab px-3 py-2 text-sm font-medium whitespace-nowrap" data-tab="chat">
-                <i class="fas fa-comments mr-1"></i> AI සහායක
-            </button>
-            <button class="nav-tab px-3 py-2 text-sm font-medium whitespace-nowrap" data-tab="predictions">
-                <i class="fas fa-crystal-ball mr-1"></i> KP අනාවැකි
-            </button>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">උපන් නගරය (ශ්‍රී ලංකාව / ලෝකය)</label>
+          <select id="citySelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+            <option value="6.9271,79.8612,5.5,Colombo">කොළඹ (Colombo) - 6.93°N, 79.86°E</option>
+            <option value="7.2906,80.6337,5.5,Kandy">මහනුවර (Kandy) - 7.29°N, 80.63°E</option>
+            <option value="7.4863,80.3623,5.5,Kurunegala">කුරුණෑගල (Kurunegala) - 7.49°N, 80.36°E</option>
+            <option value="6.0535,80.2210,5.5,Galle">ගාල්ල (Galle) - 6.05°N, 80.22°E</option>
+            <option value="5.9549,80.5550,5.5,Matara">මාතර (Matara) - 5.95°N, 80.55°E</option>
+            <option value="9.6615,80.0255,5.5,Jaffna">යාපනය (Jaffna) - 9.66°N, 80.03°E</option>
+            <option value="8.3114,80.4037,5.5,Anuradhapura">අනුරාධපුරය (Anuradhapura) - 8.31°N, 80.40°E</option>
+            <option value="6.6828,80.3992,5.5,Ratnapura">රත්නපුර (Ratnapura) - 6.68°N, 80.40°E</option>
+            <option value="7.0840,80.0098,5.5,Gampaha">ගම්පහ (Gampaha) - 7.08°N, 80.01°E</option>
+            <option value="6.9895,81.0557,5.5,Badulla">බදුල්ල (Badulla) - 6.99°N, 81.06°E</option>
+            <option value="7.7170,81.7000,5.5,Batticaloa">මඩකලපුව (Batticaloa) - 7.72°N, 81.70°E</option>
+            <option value="-36.8485,174.7633,12.0,Auckland">ඕක්ලන්ඩ් (Auckland, NZ) - 36.85°S, 174.76°E</option>
+            <option value="custom">වෙනත් ස්ථානයක් (අක්ෂාංශ/දේශාංශ ඇතුළත් කරන්න)</option>
+          </select>
         </div>
-
-        <div id="tab-dashboard" class="tab-content">
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
-                <div class="lg:col-span-3 space-y-4">
-                    <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a]">
-                        <h2 class="text-lg font-semibold flex items-center gap-2 mb-4">
-                            <i class="fas fa-calendar-alt text-[#ffd966]"></i> උපන් තොරතුරු ඇතුළත් කරන්න
-                        </h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="space-y-1">
-                                <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-user text-xs text-[#ffd966]"></i> සම්පූර්ණ නම</label>
-                                <input type="text" id="inpName" placeholder="ඔබේ නම" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-calendar-day text-xs text-[#ffd966]"></i> උපන් දිනය</label>
-                                <input type="date" id="inpDate" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-clock text-xs text-[#ffd966]"></i> උපන් වේලාව</label>
-                                <input type="time" id="inpTime" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-sm text-gray-300 flex items-center gap-1"><i class="fas fa-map-pin text-xs text-[#ffd966]"></i> උපන් ස්ථානය</label>
-                                <input type="text" id="inpPlace" placeholder="නගරය" class="input-astro w-full rounded-lg px-4 py-2.5 text-sm">
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-3 mt-5">
-                            <button onclick="generateAnalysis()" class="btn-primary px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
-                                <i class="fas fa-magic"></i> AI විශ්ලේෂණය ලබාගන්න
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a]">
-                        <h3 class="font-semibold text-[#ffd966] flex items-center gap-2 mb-3">
-                            <i class="fas fa-chart-pie"></i> ග්‍රහ පිහිටීම (KP)
-                        </h3>
-                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 text-center text-xs">
-                            <div class="chart-cell"><i class="fas fa-sun text-[#ffb347] mb-1"></i> සූර්ය<span class="text-gray-400">මිථුන 12°</span></div>
-                            <div class="chart-cell"><i class="fas fa-moon text-[#b0c4de] mb-1"></i> චන්ද්‍ර<span class="text-gray-400">සිංහ 5°</span></div>
-                            <div class="chart-cell"><i class="fas fa-rocket text-[#ff7f50] mb-1"></i> අඟහරු<span class="text-gray-400">කන්‍යා 22°</span></div>
-                            <div class="chart-cell"><i class="fas fa-bolt text-[#ffd966] mb-1"></i> ගුරු<span class="text-gray-400">වෘශ්චික 8°</span></div>
-                            <div class="chart-cell"><i class="fas fa-ring text-[#d4af37] mb-1"></i> ශුක්‍ර<span class="text-gray-400">කටක 17°</span></div>
-                            <div class="chart-cell"><i class="fas fa-hourglass-half text-[#a9a9a9] mb-1"></i> ශනි<span class="text-gray-400">මීන 3°</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="bg-gradient-to-br from-[#1a1e36] to-[#121628] rounded-2xl p-5 border border-[#ffd966]/30 shadow-lg">
-                        <h2 class="text-lg font-bold text-white mb-2">ඔබගේ ලග්නය</h2>
-                        <p class="text-sm text-gray-300 mb-4">ඔබ ලබා දී ඇති තොරතුරු අනුව ඔබගේ ප්‍රධාන ලග්නය <span class="text-[#ffd966] font-bold">කන්‍යා</span> වේ. ලග්නාධිපති බුධ බලවත් බැවින් බුද්ධිමය කටයුතු සාර්ථක වේ.</p>
-                        <button onclick="goToChat()" class="text-xs bg-[#ffd966] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#ffb347] transition">AI සහායක සමඟ කතා කරන්න</button>
-                    </div>
-                </div>
-            </div>
+        <div id="customCoords" class="hidden grid grid-cols-3 gap-2 pt-1">
+          <div>
+            <label class="block text-[11px] text-slate-400">අක්ෂාංශ (Lat)</label>
+            <input type="number" step="0.0001" id="customLat" value="6.9271" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400">දේශාංශ (Lon)</label>
+            <input type="number" step="0.0001" id="customLon" value="79.8612" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400">UTC වෙනස</label>
+            <input type="number" step="0.5" id="customTz" value="5.5" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs">
+          </div>
         </div>
-
-        <div id="tab-chat" class="tab-content hidden fade-in">
-            <div class="bg-[#0f111f]/80 rounded-2xl border border-[#2a2f4a] flex flex-col" style="height: 600px;">
-                <div class="flex items-center justify-between p-4 border-b border-[#2a2f4a]">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center">
-                            <i class="fas fa-robot text-black"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-md font-bold text-white">නේකත් මණ්ඩල AI</h2>
-                            <p class="text-xs text-green-400"><i class="fas fa-circle text-[8px] mr-1"></i> Online</p>
-                        </div>
-                    </div>
-                    <button onclick="clearChat()" class="w-8 h-8 rounded-full bg-[#2a2f4a] hover:bg-[#3a3f5c] flex items-center justify-center text-gray-400">
-                        <i class="fas fa-trash-alt"></i>
-                    </button>
-                </div>
-                <div id="chatBox" class="chat-scroll flex-1 overflow-y-auto p-4 space-y-4"></div>
-                <div class="p-4 border-t border-[#2a2f4a] bg-[#0a0c14]">
-                    <div class="flex gap-2">
-                        <textarea id="userInput" rows="1" placeholder="ඔබගේ ප්‍රශ්නය මෙහි ලියන්න..." class="input-astro flex-1 rounded-xl px-4 py-3 text-sm resize-none" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
-                        <button id="sendBtn" onclick="sendMessage()" class="btn-primary px-6 rounded-xl flex items-center gap-2">
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">අයනාංශ ක්‍රමය</label>
+            <select id="ayanamsaType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+              <option value="KP">KP New Ayanamsa</option>
+              <option value="LAHIRI">ලහිරි (Lahiri / Chitrapaksha)</option>
+              <option value="RAMAN">B.V. රාමන් (Raman)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">1996-2006 ශ්‍රී ලංකා වේලාව</label>
+            <select id="slHistoricalTz" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+              <option value="AUTO">ස්වයංක්‍රීය (Auto Historical)</option>
+              <option value="OFF">සාමාන්‍ය UTC+5:30</option>
+            </select>
+          </div>
         </div>
-
-        <div id="tab-predictions" class="tab-content hidden fade-in">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
-                    <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3"><i class="fas fa-briefcase text-[#ffd966]"></i></div>
-                    <h3 class="font-semibold text-white mb-2">වෘත්තීය ජීවිතය (KP)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">ඔබගේ 6 වන භාවයේ (රැකියාව) බුධ සහ ශුක්‍ර බලපෑම ශක්තිමත් වේ. ඉදිරි මාස 3 තුළ රැකියා වෙනසක් හෝ උසස්වීමක් ලැබීමේ ප්‍රබල ඉඩක් ඇත.</p>
-                    <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 7.5/10</span></div>
-                </div>
-                <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
-                    <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3"><i class="fas fa-coins text-[#ffd966]"></i></div>
-                    <h3 class="font-semibold text-white mb-2">ආර්ථික තත්ත්වය (KP)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">2 වන භාවයේ (ධනය) සහ 11 වන භාවයේ (ලාභය) සබන්ධතාවය වර්ධනය වේ. ආයෝජන සඳහා සුභ කාලයක් වුවත්, ණය ලබාදීමේදී ප්‍රවේශම් වන්න.</p>
-                    <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 8.2/10</span></div>
-                </div>
-                <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
-                    <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3"><i class="fas fa-heart text-[#ffd966]"></i></div>
-                    <h3 class="font-semibold text-white mb-2">ප්‍රේම සම්බන්ධතා (KP)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">7 වන භාවයේ (විවාහය) ශුක්‍ර ග්‍රහයාගේ පිහිටීම ඉතා සුභදායකය. විවාහ යෝජනා ලැබීමට හෝ පවතින සම්බන්ධතාවය තහවුරු කරගැනීමට හොඳ කාලයකි.</p>
-                    <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 9.0/10</span></div>
-                </div>
-                <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
-                    <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3"><i class="fas fa-heartbeat text-[#ffd966]"></i></div>
-                    <h3 class="font-semibold text-white mb-2">සෞඛ්‍යය (KP)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">6 වන භාවයේ (රෝග) ශනි ග්‍රහයාගේ බලපෑමක් ඇත. ආහාර පාලනය කරන්න. නිතර ඇතිවන හිසරදය හෝ ආමාශ ගැටළු නොසලකා නොහරින්න.</p>
-                    <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 5.5/10</span></div>
-                </div>
-                <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
-                    <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3"><i class="fas fa-plane text-[#ffd966]"></i></div>
-                    <h3 class="font-semibold text-white mb-2">විදේශ ගමන් (KP)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">9 වන භාවයේ (විදේශ) රාහු ග්‍රහයාගේ සබන්ධතාවය නිසා විදේශ ගමන් අවස්ථා උදාවේ. අධ්‍යාපනය හෝ රැකියාව සඳහා විදේශ යාමට සුභ කාලයකි.</p>
-                    <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 8.8/10</span></div>
-                </div>
-                <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a] hover:border-[#ffd966]/50 transition">
-                    <div class="w-10 h-10 rounded-full bg-[#ffd966]/20 flex items-center justify-center mb-3"><i class="fas fa-home text-[#ffd966]"></i></div>
-                    <h3 class="font-semibold text-white mb-2">දේපළ ලබාගැනීම (KP)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">4 වන භාවයේ (නිවස/ඉඩම්) ගුරු සහ චන්ද්‍ර සබන්ධතාවය නිසා නිවසක් හෝ ඉඩමක් මිලදී ගැනීමට හෝ ඉදිකිරීම් කටයුතු ආරම්භ කිරීමට සුභ කාලයකි.</p>
-                    <div class="mt-3 flex items-center gap-2 text-xs"><i class="fas fa-star text-[#ffd966]"></i><span class="text-gray-400">KP සුභාංකය: 7.9/10</span></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-8 pt-5 border-t border-[#2a2f4a] flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-400">
-            <div class="flex items-center gap-4">
-                <span><i class="fas fa-shield-alt mr-1 text-[#ffd966]"></i> රහස්‍යතාව ආරක්ෂිතයි</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <span>© 2025 නේකත් මණ්ඩල</span>
-            </div>
-        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
+          ✨ කේන්දරය හා KP පද්ධතිය ගණනය කරන්න
+        </button>
+      </form>
     </div>
 
-    <script>
-        const tabs = document.querySelectorAll('.nav-tab');
-        const contents = document.querySelectorAll('.tab-content');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => { t.classList.remove('active'); });
-                tab.classList.add('active');
-                contents.forEach(c => c.classList.add('hidden'));
-                const target = document.getElementById('tab-' + tab.dataset.tab);
-                if(target) { target.classList.remove('hidden'); target.classList.add('fade-in'); }
-            });
-        });
+    <!-- Panchanga & Basic Birth Summary -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+      <h3 class="serif-si text-sm font-bold text-amber-400 mb-2.5 flex items-center justify-between">
+        <span>🌙 ජන්ම පංචාංගය හා මූලික තොරතුරු</span>
+        <span id="tzAppliedTag" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">UTC+5:30</span>
+      </h3>
+      <div id="panchangaGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
+    </div>
 
-        function goToChat() {
-            document.querySelector('[data-tab="chat"]').click();
-        }
+    <!-- Ruling Planets (KP) -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+      <h3 class="serif-si text-sm font-bold text-emerald-400 mb-2">⚡ KP පාලක ග්‍රහයන් (Ruling Planets)</h3>
+      <p class="text-[11px] text-slate-400 mb-2">ජන්ම අවස්ථාවේ සිද්ධි ස්ථිර කරන ප්‍රධාන පාලක ග්‍රහයන්:</p>
+      <div id="rulingPlanetsBox" class="space-y-1.5 text-xs"></div>
+    </div>
+  </aside>
 
-        const chatBox = document.getElementById('chatBox');
-        let history = [];
-        let isLoading = false;
+  <!-- Right Panel: Kundali Copy + Advanced Analytical Tabs -->
+  <section class="lg:col-span-8 space-y-5 print-area">
 
-        function renderWelcome() {
-            chatBox.innerHTML = '';
-            appendMessage('model', 'ආයුබෝවන්! 🙏 මම **නේකත් මණ්ඩල AI**. ඔබගේ උපන් දිනය, වේලාව සහ ස්ථානය කියන්න — කේන්දරය විශ්ලේෂණය කරන්නම්.\n\nඋදාහරණ:\n• මගේ ලග්නය මොකක්ද?\n• වෘත්තීය ජීවිතය කොහොමද?\n• හොඳ ගැළපීමක් තියෙනවද?');
-        }
+    <!-- Top Card: Traditional Sri Lankan Kundali Copy & Divisional Selector -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 id="chartTitle" class="serif-si text-lg font-bold text-amber-400">ලග්න කේන්දර සටහන (D1 - Rasi)</h2>
+          <p id="chartSubtitle" class="text-xs text-slate-400">සාම්ප්‍රදායික ශ්‍රී ලාංකික කොටු 12 කේන්දර පිටපත</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 no-print" id="chartSelectorBtns">
+          <button data-chart="D1" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">D1 ලග්න</button>
+          <button data-chart="D9" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D9 නවාංශක</button>
+          <button data-chart="KP" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">KP භාව (Placidus)</button>
+          <button data-chart="D10" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D10 දශාංශක</button>
+          <button data-chart="D2" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D2 හෝරා</button>
+          <button data-chart="D3" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D3 ද්‍රෙෂ්කාණ</button>
+          <button data-chart="D12" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D12 ද්වාදශාංශ</button>
+        </div>
+      </div>
 
-        function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
-        function fmt(t){
-            return escapeHtml(t)
-                .replace(/\*\*(.+?)\*\*/g,'<span class="text-[#ffd966] font-semibold">$1</span>')
-                .replace(/`([^`]+)`/g,'<code class="bg-black/40 px-1 rounded text-xs">$1</code>')
-                .replace(/\n/g,'<br>');
-        }
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <!-- 12-House Grid -->
+        <div class="md:col-span-7">
+          <div class="kundali-grid rounded-lg overflow-hidden shadow-2xl" id="kundaliGrid">
+            <div class="k-cell diag-tl" id="rasi-11"></div>
+            <div class="k-cell" id="rasi-0"></div>
+            <div class="k-cell" id="rasi-1"></div>
+            <div class="k-cell diag-tr" id="rasi-2"></div>
+            <div class="k-cell" id="rasi-10"></div>
+            <div class="k-center" id="kundaliCenter"></div>
+            <div class="k-cell" id="rasi-3"></div>
+            <div class="k-cell" id="rasi-9"></div>
+            <div class="k-cell" id="rasi-4"></div>
+            <div class="k-cell diag-bl" id="rasi-8"></div>
+            <div class="k-cell" id="rasi-7"></div>
+            <div class="k-cell" id="rasi-6"></div>
+            <div class="k-cell diag-br" id="rasi-5"></div>
+          </div>
+        </div>
 
-        function appendMessage(role, text){
-            const wrap = document.createElement('div');
-            wrap.className = 'flex gap-2 ' + (role==='user' ? 'justify-end':'');
-            if (role==='user'){
-                wrap.innerHTML = `
-                    <div class="msg-user rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">
-                        <p class="text-sm text-gray-100">${fmt(text)}</p>
-                    </div>
-                    <div class="w-8 h-8 rounded-full bg-[#3f4460] flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-user text-gray-300 text-xs"></i>
-                    </div>`;
-            } else {
-                wrap.innerHTML = `
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-robot text-black text-xs"></i>
-                    </div>
-                    <div class="msg-ai rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%]">
-                        <p class="text-sm text-gray-200">${fmt(text)}</p>
-                    </div>`;
-            }
-            chatBox.appendChild(wrap);
-            chatBox.scrollTop = chatBox.scrollHeight;
-        }
+        <!-- Quick Planet Degrees & Yogas Summary -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+            <h4 class="text-xs font-bold text-amber-400 mb-2">🪐 ග්‍රහ ස්ඵුට සාරාංශය (Sidereal)</h4>
+            <div id="miniPlanetList" class="space-y-1 text-xs max-h-56 overflow-y-auto scrollbar-thin"></div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+            <h4 class="text-xs font-bold text-purple-400 mb-1.5">🔮 හඳුනාගත් ග්‍රහ යෝග හා දෝෂ</h4>
+            <div id="yogasList" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        function showTyping(){
-            const el = document.createElement('div');
-            el.id='typing';
-            el.className='flex gap-2';
-            el.innerHTML=`
-                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center flex-shrink-0">
-                    <i class="fas fa-robot text-black text-xs"></i>
-                </div>
-                <div class="msg-ai rounded-2xl rounded-tl-sm px-4 py-3 flex gap-1.5 items-center">
-                    <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
-                </div>`;
-            chatBox.appendChild(el);
-            chatBox.scrollTop = chatBox.scrollHeight;
-        }
-        function hideTyping(){ const el = document.getElementById('typing'); if(el) el.remove(); }
+    <!-- Navigation Tabs -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl no-print">
+      <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 scrollbar-thin" id="mainTabs">
+        <button data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 AI ජ්‍යෝතිෂ්‍යවේදී සංවාදය</button>
+        <button data-tab="kp-tables" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">📐 KP 249 Sub-Lords & භාව</button>
+        <button data-tab="kp-significators" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">🎯 KP ABCD නිවේදක ග්‍රහයන්</button>
+        <button data-tab="shadbala-sav" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">📊 ෂඩ්බල හා අෂ්ටකවර්ග</button>
+        <button data-tab="dasha-tree" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">⏳ විංශෝත්තරී දශා/භුක්ති</button>
+      </div>
 
-        function clearChat(){ history=[]; renderWelcome(); }
+      <!-- TAB 1: AI Astrologer Consultation Chat -->
+      <div id="tab-ai-chat" class="tab-content p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+          <div>
+            <h3 class="serif-si text-sm font-bold text-amber-300">නැකැත් මඬල AI ජ්‍යෝතිෂ්‍ය උපදේශක</h3>
+            <p class="text-[11px] text-slate-400">ඔබේ KP Sub-Lords, ABCD නිවේදක භාව, ෂඩ්බල සහ වත්මන් දශාව අනුව ඕනෑම ප්‍රශ්නයක් අසන්න.</p>
+          </div>
+          <button onclick="resetChat()" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">🔄 නව සංවාදයක්</button>
+        </div>
 
-        async function sendMessage(textOverride = null){
-            if (isLoading) return;
-            const input = document.getElementById('userInput');
-            const text = textOverride || input.value.trim();
-            if (!text) return;
+        <!-- Quick Question Chips -->
+        <div class="flex flex-wrap gap-1.5" id="quickChips">
+          <button onclick="askQuick('මගේ රැකියාව, ව්‍යාපාර දියුණුව සහ 10 වන භාවයේ KP Sub-Lord පලාපල කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-200 transition">💼 රැකියාව හා ව්‍යාපාර (6,10,11)</button>
+          <button onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ KP Sub-Lord විග්‍රහය කුමක්ද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-200 transition">💍 විවාහය හා සබඳතා (2,7,11)</button>
+          <button onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද? (3, 9, 12 භාව අනුව)')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-200 transition">✈️ විදේශ ගමන් යෝග (3,9,12)</button>
+          <button onclick="askQuick('මගේ ධන යෝග, නිවාස/වාහන ලාභ සහ 2, 4, 11 භාව ශක්තිය කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-200 transition">💰 ධනය හා දේපළ (2,4,11)</button>
+          <button onclick="askQuick('දැනට ගෙවෙන මහ දශාව සහ භුක්තිය මට කොහොමද? කළ යුතු ශාන්තිකර්ම මොනවාද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-200 transition">⏳ වත්මන් දශා පලාපල හා ශාන්තිකර්ම</button>
+        </div>
 
-            appendMessage('user', text);
-            history.push({ role:'user', text });
-            if(!textOverride) { input.value=''; input.style.height='auto'; }
+        <!-- Chat Messages Area -->
+        <div id="chatMessages" class="h-80 overflow-y-auto space-y-3 p-3 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
 
-            isLoading=true;
-            const btn = document.getElementById('sendBtn');
-            btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
-            showTyping();
+        <!-- Chat Input -->
+        <form id="chatForm" class="flex gap-2">
+          <input type="text" id="chatInput" placeholder="ඔබේ ප්‍රශ්නය සිංහලෙන් හෝ Singlish වලින් මෙහි ලියන්න..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">අසන්න ➤</button>
+        </form>
+      </div>
 
-            try {
-                const res = await fetch('/api/chat', {
-                    method:'POST',
-                    headers:{'Content-Type':'application/json'},
-                    body: JSON.stringify({ messages: history })
-                });
-                const data = await res.json();
-                hideTyping();
-                if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
-                appendMessage('model', data.reply);
-                history.push({ role:'model', text: data.reply });
-            } catch (err) {
-                hideTyping();
-                appendMessage('model', '❌ දෝෂයක්: ' + err.message + '\n\nනැවත උත්සාහ කරන්න.');
-            } finally {
-                isLoading=false;
-                btn.disabled=false;
-                btn.innerHTML='<i class="fas fa-paper-plane"></i>';
-            }
-        }
+      <!-- TAB 2: KP 249 Sub-Lords (Planets & Cusps) -->
+      <div id="tab-kp-tables" class="tab-content hidden p-4 space-y-5">
+        <div>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🪐 ග්‍රහයන්ගේ KP ස්ඵුට (Sign • Star • Sub • Sub-Sub Lords)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="p-2.5">ග්‍රහයා</th>
+                  <th class="p-2.5">රාශිය හා අංශක</th>
+                  <th class="p-2.5">භාවය (KP)</th>
+                  <th class="p-2.5">නැකත (පාදය)</th>
+                  <th class="p-2.5">රාශි අධිපති</th>
+                  <th class="p-2.5">නැකත් අධිපති</th>
+                  <th class="p-2.5 text-amber-400">උප-අධිපති (Sub)</th>
+                  <th class="p-2.5 text-emerald-400">උප-උප (SS)</th>
+                </tr>
+              </thead>
+              <tbody id="kpPlanetTable" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
 
-        function generateAnalysis() {
-            const name = document.getElementById('inpName').value.trim() || "පරිශීලක";
-            const date = document.getElementById('inpDate').value;
-            const time = document.getElementById('inpTime').value;
-            const place = document.getElementById('inpPlace').value.trim();
+        <div>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🏛️ Placidus භාව ස්ඵුට 1–12 (House Cusps & Sub-Lords)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="p-2.5">භාවය (Cusp)</th>
+                  <th class="p-2.5">රාශිය හා අංශක</th>
+                  <th class="p-2.5">නැකත</th>
+                  <th class="p-2.5">රාශි අධිපති</th>
+                  <th class="p-2.5">නැකත් අධිපති</th>
+                  <th class="p-2.5 text-amber-400">උප-අධිපති (Sub)</th>
+                  <th class="p-2.5 text-emerald-400">උප-උප (SS)</th>
+                </tr>
+              </thead>
+              <tbody id="kpCuspTable" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
-            if(!date || !time || !place) {
-                alert("කරුණාකර සියලුම තොරතුරු (දිනය, වේලාව, ස්ථානය) ඇතුළත් කරන්න.");
-                return;
-            }
-
-            goToChat();
-            const prompt = `මගේ නම ${name}. මගේ උපන් දිනය ${date}, වේලාව ${time}, ස්ථානය ${place}. කරුණාකර මගේ කේන්දරය විශ්ලේෂණය කර මට වෘත්තීය, ආර්ථික සහ ප්‍රේම ජීවිතය ගැන අනාවැකි කියන්න.`;
-            sendMessage(prompt);
-        }
-
-        const ta = document.getElementById('userInput');
-        if(ta) {
-            ta.addEventListener('input', ()=>{ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,120)+'px'; });
-        }
-
-        renderWelcome();
-    </script>
-</body>
-</html>
+      <!-- TAB 3: KP 4-Fold Significators (ABCD) -->
+      <div id="tab-kp-significators" class="tab-content hidden p-4 space-y-3">
+        <div>
+          <h3 class="serif-si
