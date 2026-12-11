@@ -165,16 +165,16 @@
 
       <div id="tab-ai-chat" class="tab-content p-4 space-y-3">
         <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-          <h3 class="serif-si text-sm font-bold text-amber-300">AI ජ්‍යෝතිෂ්‍ය උපදේශක</h3>
+          <h3 class="serif-si text-sm font-bold text-amber-300">AI ජ්‍යෝතිෂ්‍ය උපදේශක (KP & වේදීය)</h3>
           <button type="button" onclick="resetChat()" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">🔄 නව සංවාදයක්</button>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="askQuick('මගේ රැකියාව සහ ව්‍යාපාර දියුණුව ගැන KP Sub-Lords අනුව කියන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-200">💼 රැකියාව (10 භාවය)</button>
-          <button type="button" onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ පලාපල කුමක්ද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-200">💍 විවාහය (7 භාවය)</button>
-          <button type="button" onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-200">✈️ විදේශ ගමන් (12 භාවය)</button>
-          <button type="button" onclick="askQuick('දැනට ගෙවෙන මහ දශාව සහ භුක්තිය මට කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-200">⏳ වත්මන් දශා පලාපල</button>
+          <button type="button" onclick="askQuick('මගේ රැකියාව සහ ව්‍යාපාර දියුණුව ගැන KP Sub-Lords සහ දශා අනුව ගැඹුරින් කියන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-200">💼 රැකියාව (10 භාවය)</button>
+          <button type="button" onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ KP පලාපල විස්තරාත්මකව කියන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-200">💍 විවාහය (7 භාවය)</button>
+          <button type="button" onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද? 3, 9, 12 භාව අනුව විග්‍රහ කරන්න')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-200">✈️ විදේශ ගමන් (12 භාවය)</button>
+          <button type="button" onclick="askQuick('දැනට ගෙවෙන මහ දශාව සහ භුක්තිය මට කොහොමද? කළ යුතු ශාන්තිකර්ම මොනවාද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-200">⏳ වත්මන් දශා පලාපල</button>
         </div>
-        <div id="chatMessages" class="h-72 overflow-y-auto space-y-3 p-3 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
+        <div id="chatMessages" class="h-80 overflow-y-auto space-y-3 p-3 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
         <div class="flex gap-2">
           <input type="text" id="chatInput" onkeydown="if(event.key==='Enter') sendQuestion()" placeholder="ඔබේ ප්‍රශ්නය සිංහලෙන් ලියන්න..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100">
           <button type="button" onclick="sendQuestion()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm cursor-pointer">අසන්න ➤</button>
@@ -582,7 +582,7 @@ function addMsg(role, html) {
   const box = document.getElementById("chatMessages");
   const d = document.createElement("div");
   d.className = `flex ${role === "user" ? "justify-end" : "justify-start"}`;
-  d.innerHTML = `<div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${role === "user" ? "bg-amber-500 text-slate-950 font-semibold" : "bg-slate-900 border border-slate-800 text-slate-200"}">${html}</div>`;
+  d.innerHTML = `<div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${role === "user" ? "bg-amber-500 text-slate-950 font-semibold" : "bg-slate-900 border border-slate-800 text-slate-200"}">${html}</div>`;
   box.appendChild(d);
   box.scrollTop = box.scrollHeight;
 }
@@ -590,12 +590,64 @@ function addMsg(role, html) {
 function resetChat() {
   if (!APP_STATE) return;
   document.getElementById("chatMessages").innerHTML = "";
-  addMsg("ai", `ආයුබෝවන් <b>${APP_STATE.name}</b>! 🙏 ඔබගේ <b>${APP_STATE.lagnaKP.rasiName} ලග්න</b> කේන්දරය (Sub-Lord: <b>${APP_STATE.lagnaKP.subLord}</b>) සහ <b>${APP_STATE.currentDasha.md.lord} - ${APP_STATE.currentDasha.bh?.lord}</b> දශාව ගණනය කර අවසන්. ඔබේ ප්‍රශ්නය පහතින් අසන්න.`);
+  addMsg("ai", `ආයුබෝවන් <b>${APP_STATE.name}</b>! 🙏 ඔබගේ <b>${APP_STATE.lagnaKP.rasiName} ලග්න</b> කේන්දරය (Sub-Lord: <b>${APP_STATE.lagnaKP.subLord}</b>, නැකත: <b>${APP_STATE.panchanga.nakshatra}</b>) සහ වත්මන් <b>${APP_STATE.currentDasha.md.lord} - ${APP_STATE.currentDasha.bh?.lord}</b> දශාව ගණනය කර අවසන්. ඔබේ ඕනෑම ප්‍රශ්නයක් පහතින් අසන්න.`);
 }
 
 function askQuick(txt) {
   document.getElementById("chatInput").value = txt;
   sendQuestion();
+}
+
+function buildDeepKPContext() {
+  const s = APP_STATE;
+  const planets = Object.keys(s.planetsData).map(p => {
+    const d = s.planetsData[p];
+    return `${p}: ${d.rasiName} (KP House ${d.kpHouse}, Star: ${d.starLord}, Sub: ${d.subLord}, SubSub: ${d.subSubLord})`;
+  }).join("\n");
+
+  const cusps = s.cuspsData.map(c =>
+    `House ${c.house} (${HOUSE_MEANINGS[c.house-1]}): ${c.rasiName} | SignLord: ${c.signLord}, StarLord: ${c.starLord}, SubLord: ${c.subLord}`
+  ).join("\n");
+
+  const sigs = s.significators.map(sig =>
+    `H${sig.house}: A=[${sig.A.join(",") || "-"}] B=[${sig.B.join(",") || "-"}] C=[${sig.C.join(",") || "-"}] D=[${sig.D.join(",")}]`
+  ).join("\n");
+
+  return `Name: ${s.name} | Birth: ${s.dateStr} ${s.timeStr} (${s.cityName})
+Lagna: ${s.lagnaKP.rasiName} (Sub: ${s.lagnaKP.subLord}) | Moon: ${s.panchanga.rasi}, ${s.panchanga.nakshatra}
+Current Dasha: ${s.currentDasha.md.lord} Mahadasha -> ${s.currentDasha.bh?.lord} Bhukti (until ${s.currentDasha.bh ? s.currentDasha.bh.end.toISOString().split("T")[0] : "-"})
+PLANETS:\n${planets}
+KP CUSPS:\n${cusps}
+KP SIGNIFICATORS:\n${sigs}`;
+}
+
+function generateDetailedOfflineKP(q) {
+  const s = APP_STATE;
+  const text = q.toLowerCase();
+  const md = s.currentDasha.md.lord;
+  const bh = s.currentDasha.bh?.lord || md;
+  const bhEnd = s.currentDasha.bh ? s.currentDasha.bh.end.toISOString().split("T")[0] : "-";
+
+  const getHouseSummary = (hNum) => {
+    const c = s.cuspsData[hNum - 1];
+    const sig = s.significators[hNum - 1];
+    const subPlanet = s.planetsData[c.subLord];
+    const allSigs = [...new Set([...sig.A, ...sig.B, ...sig.C, ...sig.D])].join(", ");
+    return `• <b>${hNum} වන භාවය (${HOUSE_MEANINGS[hNum - 1]}):</b> ${c.rasiName} රාශිය | නැකත් අධිපති: <b>${c.starLord}</b> | <b>Sub-Lord: ${c.subLord}</b><br>` +
+           `• <b>${c.subLord} පිහිටීම:</b> කේන්දරයේ <b>${subPlanet ? subPlanet.kpHouse + " වන භාවයේ" : "ලග්නයේ"}</b> තැන්පත්ව <b>${subPlanet ? subPlanet.starLord : s.lagnaKP.starLord}</b> ගේ නැකතේ ගමන් කරයි.<br>` +
+           `• <b>${hNum} භාවයේ නිවේදක ග්‍රහයන්:</b> ${allSigs}`;
+  };
+
+  if (text.includes("රැකියා") || text.includes("ව්‍යාපාර") || text.includes("job") || text.includes("10")) {
+    return `💼 <b>වෘත්තීය සහ ව්‍යාපාර KP Sub-Lord විශ්ලේෂණය (6, 10, 11 භාව)</b><div class="mt-2 space-y-1">${getHouseSummary(10)}<br>${getHouseSummary(6)}<br><b>📌 පලාපල:</b> 10 වන භාවයේ Sub-Lord <b>${s.cuspsData[9].subLord}</b> වන අතර වත්මන් <b>${md} - ${bh}</b> දශාව (${bhEnd} දක්වා) තුළ 2, 6, 10, 11 නිවේදක ග්‍රහයන් ක්‍රියාත්මක වන විට වෘත්තීය දියුණුව සැලසේ.</div>`;
+  }
+  if (text.includes("විවාහ") || text.includes("ආදර") || text.includes("marriage") || text.includes("7")) {
+    return `💍 <b>විවාහය සහ සබඳතා KP Sub-Lord විශ්ලේෂණය (2, 7, 11 භාව)</b><div class="mt-2 space-y-1">${getHouseSummary(7)}<br>${getHouseSummary(11)}<br><b>📌 පලාපල:</b> 7 වන භාවයේ Sub-Lord <b>${s.cuspsData[6].subLord}</b> වන අතර 2, 7, 11 භාව නිවේදක ග්‍රහයන්ගේ අන්තර් දශා වලදී විවාහ කටයුතු ස්ථිර වේ.</div>`;
+  }
+  if (text.includes("විදේශ") || text.includes("රට") || text.includes("foreign") || text.includes("12")) {
+    return `✈️ <b>විදේශ ගමන් හා පදිංචිය KP විශ්ලේෂණය (3, 9, 12 භාව)</b><div class="mt-2 space-y-1">${getHouseSummary(12)}<br>${getHouseSummary(9)}<br><b>📌 පලාපල:</b> 12 වන භාවයේ Sub-Lord <b>${s.cuspsData[11].subLord}</b> 3, 9, 12 භාව සමඟ සම්බන්ධ වන කාලයේ විදේශ ගමන් සාර්ථක වේ.</div>`;
+  }
+  return `⏳ <b>වත්මන් ${md} මහ දශාව / ${bh} භුක්ති විශ්ලේෂණය (${bhEnd} දක්වා)</b><div class="mt-2 space-y-1">• <b>ලග්න Sub-Lord:</b> ${s.lagnaKP.subLord} | <b>10 භාව Sub:</b> ${s.cuspsData[9].subLord} | <b>7 භාව Sub:</b> ${s.cuspsData[6].subLord}<br>• වත්මන් <b>${bh}</b> භුක්ති අධිපති කේන්දරයේ <b>${s.planetsData[bh]?.kpHouse || 1} වන භාවයේ</b> සිටිමින් <b>${s.planetsData[bh]?.starLord || "-"}</b> නැකතේ ගමන් කරයි.</div>`;
 }
 
 async function sendQuestion() {
@@ -605,22 +657,37 @@ async function sendQuestion() {
   inp.value = "";
   addMsg("user", q);
 
-  const s = APP_STATE;
-  const chartSummary = `Name: ${s.name}, Lagna: ${s.lagnaKP.rasiName} (Sub: ${s.lagnaKP.subLord}), Moon: ${s.panchanga.nakshatra}, Dasha: ${s.currentDasha.md.lord}/${s.currentDasha.bh?.lord}, 10th Sub: ${s.cuspsData[9].subLord}, 7th Sub: ${s.cuspsData[6].subLord}, 11th Sub: ${s.cuspsData[10].subLord}`;
+  const box = document.getElementById("chatMessages");
+  const loader = document.createElement("div");
+  loader.className = "flex justify-start";
+  loader.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl px-3.5 py-2 text-xs text-amber-300 animate-pulse">🔮 KP Sub-Lords, ABCD නිවේදක සහ දශා සටහන් විශ්ලේෂණය කරමින් පවතී...</div>`;
+  box.appendChild(loader);
+  box.scrollTop = box.scrollHeight;
+
+  const fullPrompt = `ඔබ ප්‍රවීණ ශ්‍රී ලාංකික වේදීය සහ ක්‍රිෂ්ණමූර්ති පද්ධති (KP System) ජ්‍යෝතිෂ්‍යවේදියෙකි.
+පහත KP කේන්දර දත්ත අනුව පරිශීලකයාගේ ප්‍රශ්නයට පැහැදිලි, ගැඹුරු සහ කරුණු සහිත පිළිතුරක් සිංහලෙන් ලබා දෙන්න:
+1. අදාළ භාවයේ (Cusp) Sub-Lord කවුද සහ ඔහු සිටින භාවය හා නැකත පැහැදිලි කරන්න.
+2. ABCD නිවේදක ග්‍රහයන් (Significators) අනුව සිද්ධිය ස්ථිර වන්නේදැයි පෙන්වන්න.
+3. වත්මන් මහ දශාව සහ භුක්තිය අනුව කාල වකවානු සහ ප්‍රායෝගික උපදෙස්/ශාන්තිකර්ම දෙන්න.
+
+${buildDeepKPContext()}
+
+ප්‍රශ්නය: ${q}`;
 
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: `ජන්ම පත්‍ර දත්ත: [${chartSummary}]\n\nප්‍රශ්නය: ${q}\n\nකරුණාකර KP Sub-Lords සහ දශා අනුව සිංහලෙන් පිළිතුරු දෙන්න.`
-      })
+      body: JSON.stringify({ message: fullPrompt })
     });
     if (!res.ok) throw new Error("API error");
     const data = await res.json();
-    addMsg("ai", (data.reply || data.text || data.message || "").replace(/\n/g, "<br>"));
+    loader.remove();
+    const reply = (data.reply || data.text || data.message || "").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    addMsg("ai", reply);
   } catch (err) {
-    addMsg("ai", `<b>KP විශ්ලේෂණය (${s.lagnaKP.rasiName} ලග්නය):</b><br>ඔබගේ 10 වන භාවයේ Sub-Lord <b>${s.cuspsData[9].subLord}</b>, 7 වන භාවයේ Sub-Lord <b>${s.cuspsData[6].subLord}</b> සහ 11 වන භාවයේ Sub-Lord <b>${s.cuspsData[10].subLord}</b> වේ. වත්මන් <b>${s.currentDasha.md.lord} මහ දශාවේ ${s.currentDasha.bh?.lord} භුක්තිය</b> තුළ අදාළ භාව නිවේදක ග්‍රහයන්ගේ අන්තර් දශා කාලවලදී ඔබ විමසූ කාරණයට සුබ ප්‍රතිඵල උදා වේ.`);
+    loader.remove();
+    addMsg("ai", generateDetailedOfflineKP(q));
   }
 }
 
