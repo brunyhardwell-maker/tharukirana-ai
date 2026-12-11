@@ -9,95 +9,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body {
-    font-family: 'Noto Sans Sinhala', sans-serif;
-    background-color: #0b0f19;
-    color: #e2e8f0;
-  }
-  .serif-si {
-    font-family: 'Noto Serif Sinhala', serif;
-  }
-  .kundali-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    aspect-ratio: 1 / 1;
-    max-width: 440px;
-    width: 100%;
-    margin: 0 auto;
-    border: 2px solid #d97706;
-    background: #131a2a;
-    position: relative;
-  }
-  .k-cell {
-    border: 1px solid rgba(217, 119, 6, 0.45);
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    min-height: 85px;
-    transition: background 0.2s;
-  }
+  body { font-family: 'Noto Sans Sinhala', sans-serif; background-color: #0b0f19; color: #e2e8f0; }
+  .serif-si { font-family: 'Noto Serif Sinhala', serif; }
+  .kundali-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); aspect-ratio: 1 / 1; max-width: 440px; width: 100%; margin: 0 auto; border: 2px solid #d97706; background: #131a2a; position: relative; }
+  .k-cell { border: 1px solid rgba(217, 119, 6, 0.45); padding: 6px; display: flex; flex-direction: column; justify-content: space-between; position: relative; min-height: 85px; transition: background 0.2s; }
   .k-cell:hover { background: rgba(217, 119, 6, 0.08); }
-  .k-center {
-    grid-column: 2 / 4;
-    grid-row: 2 / 4;
-    border: 1px solid rgba(217, 119, 6, 0.55);
-    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px;
-  }
-  .k-lagna {
-    background: rgba(245, 158, 11, 0.14);
-    box-shadow: inset 0 0 0 1.5px #f59e0b;
-  }
-  .diag-tl::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom right, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
-    pointer-events: none;
-  }
-  .diag-tr::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom left, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
-    pointer-events: none;
-  }
-  .diag-bl::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to top right, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
-    pointer-events: none;
-  }
-  .diag-br::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to top left, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px));
-    pointer-events: none;
-  }
+  .k-center { grid-column: 2 / 4; grid-row: 2 / 4; border: 1px solid rgba(217, 119, 6, 0.55); background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; }
+  .k-lagna { background: rgba(245, 158, 11, 0.14); box-shadow: inset 0 0 0 1.5px #f59e0b; }
+  .diag-tl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px)); pointer-events: none; }
+  .diag-tr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom left, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px)); pointer-events: none; }
+  .diag-bl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px)); pointer-events: none; }
+  .diag-br::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top left, transparent calc(50% - 0.7px), rgba(217,119,6,0.45) 50%, transparent calc(50% + 0.7px)); pointer-events: none; }
   .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
   .scrollbar-thin::-webkit-scrollbar-track { background: #0f172a; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-  @media print {
-    body { background: #fff !important; color: #000 !important; }
-    .no-print { display: none !important; }
-    .print-area { width: 100% !important; max-width: 100% !important; background: #fff !important; color: #000 !important; border: none !important; }
-    .kundali-grid { background: #fff !important; border-color: #000 !important; }
-    .k-cell { border-color: #333 !important; color: #000 !important; }
-    .k-center { background: #f8fafc !important; color: #000 !important; }
-  }
+  @media print { body { background: #fff !important; color: #000 !important; } .no-print { display: none !important; } .print-area { width: 100% !important; max-width: 100% !important; background: #fff !important; color: #000 !important; border: none !important; } .kundali-grid { background: #fff !important; border-color: #000 !important; } .k-cell { border-color: #333 !important; color: #000 !important; } .k-center { background: #f8fafc !important; color: #000 !important; } }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-<!-- Header -->
 <header class="bg-slate-900/90 border-b border-amber-500/25 sticky top-0 z-30 backdrop-blur no-print">
   <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg shadow-amber-500/20">
-        ☸
-      </div>
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-bold text-xl shadow-lg shadow-amber-500/20">☸</div>
       <div>
         <h1 class="serif-si text-xl font-bold text-amber-400 tracking-wide">නැකැත් මඬල AI</h1>
         <p class="text-xs text-slate-400">වේදීය ජ්‍යෝතිෂ්‍යය • ක්‍රිෂ්ණමූර්ති පද්ධතිය (KP 249 Sub-Lords) • AI විශ්ලේෂණය</p>
@@ -105,22 +39,16 @@
     </div>
     <div class="flex items-center gap-2 text-xs">
       <span id="ayanamsaBadge" class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">KP New Ayanamsa</span>
-      <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5">
-        <span>🖨️</span> කේන්දර පිටපත / PDF
-      </button>
+      <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5"><span>🖨️</span> කේන්දර පිටපත / PDF</button>
     </div>
   </div>
 </header>
 
-<!-- Main Layout -->
 <main class="max-w-7xl mx-auto w-full px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
 
-  <!-- Left Panel: Birth Data Input & Panchanga -->
   <aside class="lg:col-span-4 space-y-4 no-print">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-      <h2 class="serif-si text-base font-bold text-amber-400 mb-3 flex items-center gap-2">
-        <span>📜</span> ජන්ම දත්ත ඇතුළත් කරන්න
-      </h2>
+      <h2 class="serif-si text-base font-bold text-amber-400 mb-3 flex items-center gap-2"><span>📜</span> ජන්ම දත්ත ඇතුළත් කරන්න</h2>
       <form id="birthForm" class="space-y-3 text-sm">
         <div>
           <label class="block text-xs text-slate-400 mb-1">නම (විකල්ප)</label>
@@ -155,18 +83,9 @@
           </select>
         </div>
         <div id="customCoords" class="hidden grid grid-cols-3 gap-2 pt-1">
-          <div>
-            <label class="block text-[11px] text-slate-400">අක්ෂාංශ (Lat)</label>
-            <input type="number" step="0.0001" id="customLat" value="6.9271" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs">
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400">දේශාංශ (Lon)</label>
-            <input type="number" step="0.0001" id="customLon" value="79.8612" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs">
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400">UTC වෙනස</label>
-            <input type="number" step="0.5" id="customTz" value="5.5" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs">
-          </div>
+          <div><label class="block text-[11px] text-slate-400">අක්ෂාංශ (Lat)</label><input type="number" step="0.0001" id="customLat" value="6.9271" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs"></div>
+          <div><label class="block text-[11px] text-slate-400">දේශාංශ (Lon)</label><input type="number" step="0.0001" id="customLon" value="79.8612" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs"></div>
+          <div><label class="block text-[11px] text-slate-400">UTC වෙනස</label><input type="number" step="0.5" id="customTz" value="5.5" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs"></div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -185,13 +104,10 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
-          ✨ කේන්දරය හා KP පද්ධතිය ගණනය කරන්න
-        </button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">✨ කේන්දරය හා KP පද්ධතිය ගණනය කරන්න</button>
       </form>
     </div>
 
-    <!-- Panchanga & Basic Birth Summary -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
       <h3 class="serif-si text-sm font-bold text-amber-400 mb-2.5 flex items-center justify-between">
         <span>🌙 ජන්ම පංචාංගය හා මූලික තොරතුරු</span>
@@ -200,7 +116,6 @@
       <div id="panchangaGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
     </div>
 
-    <!-- Ruling Planets (KP) -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
       <h3 class="serif-si text-sm font-bold text-emerald-400 mb-2">⚡ KP පාලක ග්‍රහයන් (Ruling Planets)</h3>
       <p class="text-[11px] text-slate-400 mb-2">ජන්ම අවස්ථාවේ සිද්ධි ස්ථිර කරන ප්‍රධාන පාලක ග්‍රහයන්:</p>
@@ -208,10 +123,8 @@
     </div>
   </aside>
 
-  <!-- Right Panel: Kundali Copy + Advanced Analytical Tabs -->
   <section class="lg:col-span-8 space-y-5 print-area">
 
-    <!-- Top Card: Traditional Sri Lankan Kundali Copy & Divisional Selector -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
@@ -221,16 +134,12 @@
         <div class="flex flex-wrap gap-1.5 no-print" id="chartSelectorBtns">
           <button data-chart="D1" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">D1 ලග්න</button>
           <button data-chart="D9" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D9 නවාංශක</button>
-          <button data-chart="KP" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">KP භාව (Placidus)</button>
+          <button data-chart="KP" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">KP භාව</button>
           <button data-chart="D10" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D10 දශාංශක</button>
-          <button data-chart="D2" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D2 හෝරා</button>
-          <button data-chart="D3" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D3 ද්‍රෙෂ්කාණ</button>
-          <button data-chart="D12" class="chart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">D12 ද්වාදශාංශ</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <!-- 12-House Grid -->
         <div class="md:col-span-7">
           <div class="kundali-grid rounded-lg overflow-hidden shadow-2xl" id="kundaliGrid">
             <div class="k-cell diag-tl" id="rasi-11"></div>
@@ -249,7 +158,6 @@
           </div>
         </div>
 
-        <!-- Quick Planet Degrees & Yogas Summary -->
         <div class="md:col-span-5 space-y-3">
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
             <h4 class="text-xs font-bold text-amber-400 mb-2">🪐 ග්‍රහ ස්ඵුට සාරාංශය (Sidereal)</h4>
@@ -263,7 +171,6 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl no-print">
       <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 scrollbar-thin" id="mainTabs">
         <button data-tab="ai-chat" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold text-amber-400 border-b-2 border-amber-400 whitespace-nowrap">💬 AI ජ්‍යෝතිෂ්‍යවේදී සංවාදය</button>
@@ -273,7 +180,6 @@
         <button data-tab="dasha-tree" class="tab-btn px-4 py-3 text-xs sm:text-sm font-semibold text-slate-400 hover:text-slate-200 whitespace-nowrap">⏳ විංශෝත්තරී දශා/භුක්ති</button>
       </div>
 
-      <!-- TAB 1: AI Astrologer Consultation Chat -->
       <div id="tab-ai-chat" class="tab-content p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
           <div>
@@ -282,63 +188,36 @@
           </div>
           <button onclick="resetChat()" class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">🔄 නව සංවාදයක්</button>
         </div>
-
-        <!-- Quick Question Chips -->
         <div class="flex flex-wrap gap-1.5" id="quickChips">
-          <button onclick="askQuick('මගේ රැකියාව, ව්‍යාපාර දියුණුව සහ 10 වන භාවයේ KP Sub-Lord පලාපල කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-200 transition">💼 රැකියාව හා ව්‍යාපාර (6,10,11)</button>
-          <button onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ KP Sub-Lord විග්‍රහය කුමක්ද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-200 transition">💍 විවාහය හා සබඳතා (2,7,11)</button>
-          <button onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද? (3, 9, 12 භාව අනුව)')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-200 transition">✈️ විදේශ ගමන් යෝග (3,9,12)</button>
-          <button onclick="askQuick('මගේ ධන යෝග, නිවාස/වාහන ලාභ සහ 2, 4, 11 භාව ශක්තිය කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-200 transition">💰 ධනය හා දේපළ (2,4,11)</button>
-          <button onclick="askQuick('දැනට ගෙවෙන මහ දශාව සහ භුක්තිය මට කොහොමද? කළ යුතු ශාන්තිකර්ම මොනවාද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-200 transition">⏳ වත්මන් දශා පලාපල හා ශාන්තිකර්ම</button>
+          <button onclick="askQuick('මගේ රැකියාව, ව්‍යාපාර දියුණුව සහ 10 වන භාවයේ KP Sub-Lord පලාපල කොහොමද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-200 transition">💼 රැකියාව හා ව්‍යාපාර</button>
+          <button onclick="askQuick('මගේ විවාහය සිදුවන කාලය සහ 7 වන භාවයේ KP Sub-Lord විග්‍රහය කුමක්ද?')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-200 transition">💍 විවාහය හා සබඳතා</button>
+          <button onclick="askQuick('මට විදේශ ගමන් හෝ විදේශ පදිංචියට යෝග තිබේද? (3, 9, 12 භාව අනුව)')" class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-200 transition">✈️ විදේශ ගමන් යෝග</button>
         </div>
-
-        <!-- Chat Messages Area -->
         <div id="chatMessages" class="h-80 overflow-y-auto space-y-3 p-3 bg-slate-950/90 border border-slate-800 rounded-xl scrollbar-thin text-sm"></div>
-
-        <!-- Chat Input -->
         <form id="chatForm" class="flex gap-2">
           <input type="text" id="chatInput" placeholder="ඔබේ ප්‍රශ්නය සිංහලෙන් හෝ Singlish වලින් මෙහි ලියන්න..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500">
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">අසන්න ➤</button>
         </form>
       </div>
 
-      <!-- TAB 2: KP 249 Sub-Lords (Planets & Cusps) -->
       <div id="tab-kp-tables" class="tab-content hidden p-4 space-y-5">
         <div>
-          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🪐 ග්‍රහයන්ගේ KP ස්ඵුට (Sign • Star • Sub • Sub-Sub Lords)</h3>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🪐 ග්‍රහයන්ගේ KP ස්ඵුට</h3>
           <div class="overflow-x-auto rounded-xl border border-slate-800">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                <tr>
-                  <th class="p-2.5">ග්‍රහයා</th>
-                  <th class="p-2.5">රාශිය හා අංශක</th>
-                  <th class="p-2.5">භාවය (KP)</th>
-                  <th class="p-2.5">නැකත (පාදය)</th>
-                  <th class="p-2.5">රාශි අධිපති</th>
-                  <th class="p-2.5">නැකත් අධිපති</th>
-                  <th class="p-2.5 text-amber-400">උප-අධිපති (Sub)</th>
-                  <th class="p-2.5 text-emerald-400">උප-උප (SS)</th>
-                </tr>
+                <tr><th class="p-2.5">ග්‍රහයා</th><th class="p-2.5">රාශිය හා අංශක</th><th class="p-2.5">භාවය</th><th class="p-2.5">නැකත (පාදය)</th><th class="p-2.5">රාශි අධිපති</th><th class="p-2.5">නැකත් අධිපති</th><th class="p-2.5 text-amber-400">Sub</th><th class="p-2.5 text-emerald-400">SS</th></tr>
               </thead>
               <tbody id="kpPlanetTable" class="divide-y divide-slate-800/70"></tbody>
             </table>
           </div>
         </div>
-
         <div>
-          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🏛️ Placidus භාව ස්ඵුට 1–12 (House Cusps & Sub-Lords)</h3>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">🏛️ Placidus භාව ස්ඵුට 1–12</h3>
           <div class="overflow-x-auto rounded-xl border border-slate-800">
             <table class="w-full text-xs text-left">
               <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                <tr>
-                  <th class="p-2.5">භාවය (Cusp)</th>
-                  <th class="p-2.5">රාශිය හා අංශක</th>
-                  <th class="p-2.5">නැකත</th>
-                  <th class="p-2.5">රාශි අධිපති</th>
-                  <th class="p-2.5">නැකත් අධිපති</th>
-                  <th class="p-2.5 text-amber-400">උප-අධිපති (Sub)</th>
-                  <th class="p-2.5 text-emerald-400">උප-උප (SS)</th>
-                </tr>
+                <tr><th class="p-2.5">භාවය</th><th class="p-2.5">රාශිය හා අංශක</th><th class="p-2.5">නැකත</th><th class="p-2.5">රාශි අධිපති</th><th class="p-2.5">නැකත් අධිපති</th><th class="p-2.5 text-amber-400">Sub</th><th class="p-2.5 text-emerald-400">SS</th></tr>
               </thead>
               <tbody id="kpCuspTable" class="divide-y divide-slate-800/70"></tbody>
             </table>
@@ -346,7 +225,42 @@
         </div>
       </div>
 
-      <!-- TAB 3: KP 4-Fold Significators (ABCD) -->
       <div id="tab-kp-significators" class="tab-content hidden p-4 space-y-3">
         <div>
-          <h3 class="serif-si
+          <h3 class="serif-si text-sm font-bold text-amber-400">🎯 KP 4-Fold නිවේදක ග්‍රහයන් (ABCD)</h3>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+              <tr><th class="p-2.5">භාවය</th><th class="p-2.5">කාරකත්වය</th><th class="p-2.5 text-amber-400">A</th><th class="p-2.5 text-emerald-400">B</th><th class="p-2.5 text-sky-400">C</th><th class="p-2.5 text-purple-400">D</th></tr>
+            </thead>
+            <tbody id="kpSignificatorTable" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-shadbala-sav" class="tab-content hidden p-4 space-y-5">
+        <div>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">📊 සර්වාෂ්ටකවර්ග භාව ලකුණු (SAV)</h3>
+          <div id="savGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
+        </div>
+        <div>
+          <h3 class="serif-si text-sm font-bold text-amber-400 mb-2">💪 ග්‍රහ ෂඩ්බල විශ්ලේෂණය (Rupas)</h3>
+          <div id="shadbalaBars" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div id="tab-dasha-tree" class="tab-content hidden p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="serif-si text-sm font-bold text-amber-400">⏳ විංශෝත්තරී මහ දශා → භුක්ති → අන්තර් දශා</h3>
+          </div>
+          <div id="currentDashaBanner" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-xs font-bold text-slate-400 mb-2 px-1">1. මහ දශා</div>
+            <div id="mahadashaList" class="space-y-1 max-h-72 overflow-y-auto scrollbar-thin text-xs"></div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-xs font-bold text-slate-
