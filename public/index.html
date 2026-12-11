@@ -24,11 +24,6 @@
             box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 0, 0.1) inset;
         }
         .gold-accent { color: #f5d742; text-shadow: 0 0 10px rgba(245, 215, 66, 0.5); }
-        .star-badge {
-            background: linear-gradient(145deg, #2a2f4a, #1b1e33);
-            border: 1px solid #ffd966;
-            box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
-        }
         .btn-primary {
             background: linear-gradient(135deg, #ffd966, #ffb347);
             color: #0f0f1f;
@@ -128,7 +123,6 @@
         <!-- ================= DASHBOARD TAB ================= -->
         <div id="tab-dashboard" class="tab-content">
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
-                <!-- Left: Input Form -->
                 <div class="lg:col-span-3 space-y-4">
                     <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a]">
                         <h2 class="text-lg font-semibold flex items-center gap-2 mb-4">
@@ -159,7 +153,6 @@
                         </div>
                     </div>
 
-                    <!-- Planetary Grid -->
                     <div class="bg-[#0f111f]/60 rounded-2xl p-5 border border-[#2a2f4a]">
                         <h3 class="font-semibold text-[#ffd966] flex items-center gap-2 mb-3">
                             <i class="fas fa-chart-pie"></i> ග්‍රහ පිහිටීම (KP)
@@ -175,7 +168,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Quick Info -->
                 <div class="lg:col-span-2 space-y-4">
                     <div class="bg-gradient-to-br from-[#1a1e36] to-[#121628] rounded-2xl p-5 border border-[#ffd966]/30 shadow-lg">
                         <h2 class="text-lg font-bold text-white mb-2">ඔබගේ ලග්නය</h2>
@@ -189,7 +181,6 @@
         <!-- ================= CHAT TAB ================= -->
         <div id="tab-chat" class="tab-content hidden fade-in">
             <div class="bg-[#0f111f]/80 rounded-2xl border border-[#2a2f4a] flex flex-col" style="height: 600px;">
-                <!-- Chat Header -->
                 <div class="flex items-center justify-between p-4 border-b border-[#2a2f4a]">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center">
@@ -205,12 +196,8 @@
                     </button>
                 </div>
 
-                <!-- Chat Box -->
-                <div id="chatBox" class="chat-scroll flex-1 overflow-y-auto p-4 space-y-4">
-                    <!-- Welcome message added via JS -->
-                </div>
+                <div id="chatBox" class="chat-scroll flex-1 overflow-y-auto p-4 space-y-4"></div>
 
-                <!-- Chat Input -->
                 <div class="p-4 border-t border-[#2a2f4a] bg-[#0a0c14]">
                     <div class="flex gap-2">
                         <textarea id="userInput" rows="1" placeholder="ඔබගේ ප්‍රශ්නය මෙහි ලියන්න..." 
@@ -285,7 +272,6 @@
             </div>
         </div>
 
-        <!-- Footer -->
         <div class="mt-8 pt-5 border-t border-[#2a2f4a] flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-400">
             <div class="flex items-center gap-4">
                 <span><i class="fas fa-shield-alt mr-1 text-[#ffd966]"></i> රහස්‍යතාව ආරක්ෂිතයි</span>
@@ -415,4 +401,25 @@
                 appendMessage('model', '❌ දෝෂයක්: ' + err.message + '\n\nනැවත උත්සාහ කරන්න.');
             } finally {
                 isLoading=false;
-                btn
+                btn.disabled=false;
+                btn.innerHTML='<i class="fas fa-paper-plane"></i>';
+            }
+        }
+
+        // ===== Auto-Generate Analysis from Dashboard =====
+        function generateAnalysis() {
+            const name = document.getElementById('inpName').value.trim() || "පරිශීලක";
+            const date = document.getElementById('inpDate').value;
+            const time = document.getElementById('inpTime').value;
+            const place = document.getElementById('inpPlace').value.trim();
+
+            if(!date || !time || !place) {
+                alert("කරුණාකර සියලුම තොරතුරු (දිනය, වේලාව, ස්ථානය) ඇතුළත් කරන්න.");
+                return;
+            }
+
+            // Go to chat tab
+            goToChat();
+            
+            // Format message and send
+            const prompt = `මගේ නම ${name}. මගේ උපන් දිනය ${date}, වේලා
