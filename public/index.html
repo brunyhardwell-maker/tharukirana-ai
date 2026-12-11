@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>තරු කිරණ AI — Chat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family:'Noto Sans Sinhala','Inter',sans-serif; background: radial-gradient(circle at 20% 30%,#1a1a2e,#16213e,#0f0f1f); min-height:100vh; }
+    .glass { background:rgba(25,30,50,.75); backdrop-filter:blur(12px); border:1px solid rgba(255,215,0,.15); border-radius:1.5rem; }
+    .gold { color:#f5d742; }
+    .btn-primary { background:linear-gradient(135deg,#ffd966,#ffb347); color:#0f0f1f; font-weight:600; transition:all .2s; }
+    .btn-primary:hover:not(:disabled){ box-shadow:0 0 18px rgba(255,215,0,.5); transform:translateY(-1px); }
+    .btn-primary:disabled{ opacity:.6; cursor:not-allowed; }
+    .input-astro{ background:rgba(10,12,20,.9); border:1px solid #3f4460; color:#f0f0f0; }
+    .input-astro:focus{ outline:none; border-color:#ffd966; box-shadow:0 0 10px rgba(255,215,0,.3); }
+    .msg-user{ background:linear-gradient(135deg,#2a2f4a,#1b1e33); border:1px solid #3f4460; }
+    .msg-ai{ background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(255,179,71,.04)); border:1px solid rgba(255,215,0,.25); }
+    .chat-scroll::-webkit-scrollbar{ width:6px; }
+    .chat-scroll::-webkit-scrollbar-thumb{ background:#ffd966; border-radius:10px; }
+    .chat-scroll::-webkit-scrollbar-track{ background:#1e1e2f; }
+    .typing-dot{ width:7px; height:7px; border-radius:50%; background:#ffd966; animation:blink 1.4s infinite both; }
+    .typing-dot:nth-child(2){ animation-delay:.2s; }
+    .typing-dot:nth-child(3){ animation-delay:.4s; }
+    @keyframes blink{ 0%,80%,100%{opacity:.2;} 40%{opacity:1;} }
+  </style>
+</head>
+<body class="p-3 md:p-6 flex items-start justify-center">
+  <div class="glass w-full max-w-3xl p-4 md:p-6 flex flex-col" style="height:calc(100vh - 3rem);max-height:900px;">
+    <div class="flex items-center justify-between pb-3 border-b border-[#2a2f4a]">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center">
+          <i class="fas fa-star text-black"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold"><span class="gold">තරු කිරණ</span> AI Chat</h1>
+          <p class="text-xs text-gray-400">KP & වේදීය ජ්‍යෝතිෂ්‍ය සහායක</p>
+        </div>
+      </div>
+      <button onclick="clearChat()" class="w-10 h-10 rounded-full bg-[#2a2f4a] border border-[#ffd966]/30 flex items-center justify-center hover:bg-[#3a3f5c]" title="Clear chat">
+        <i class="fas fa-trash-alt gold"></i>
+      </button>
+    </div>
+
+    <div id="chatBox" class="chat-scroll flex-1 overflow-y-auto mt-3 space-y-3 pr-2"></div>
+
+    <div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+      <button onclick="quickAsk('මගේ ලග්නය සහ නක්ෂත්‍රය මොකක්ද?')" class="text-xs px-3 py-1.5 bg-[#2a2f4a] rounded-full border border-[#ffd966]/30 text-gray-300 hover:border-[#ffd966] whitespace-nowrap">මගේ ලග්නය?</button>
+      <button onclick="quickAsk('මගේ වෘත්තීය ජීවිතය ගැන කියන්න')" class="text-xs px-3 py-1.5 bg-[#2a2f4a] rounded-full border border-[#ffd966]/30 text-gray-300 hover:border-[#ffd966] whitespace-nowrap">වෘත්තිය</button>
+      <button onclick="quickAsk('ආර්ථික තත්ත්වය කොහොමද?')" class="text-xs px-3 py-1.5 bg-[#2a2f4a] rounded-full border border-[#ffd966]/30 text-gray-300 hover:border-[#ffd966] whitespace-nowrap">ආර්ථිකය</button>
+      <button onclick="quickAsk('සෞඛ්‍යය ගැන උපදෙස් දෙන්න')" class="text-xs px-3 py-1.5 bg-[#2a2f4a] rounded-full border border-[#ffd966]/30 text-gray-300 hover:border-[#ffd966] whitespace-nowrap">සෞඛ්‍යය</button>
+    </div>
+
+    <div class="mt-3 flex gap-2">
+      <textarea id="userInput" rows="1" placeholder="ඔබගේ ප්‍රශ්නය මෙහි ලියන්න..."
+        class="input-astro flex-1 rounded-xl px-4 py-3 text-sm resize-none"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+      <button id="sendBtn" onclick="sendMessage()" class="btn-primary px-5 rounded-xl flex items-center gap-2">
+        <i class="fas fa-paper-plane"></i><span class="hidden md:inline">යවන්න</span>
+      </button>
+    </div>
+    <p class="text-xs text-gray-500 mt-2 text-center">
+      <i class="fas fa-shield-alt mr-1"></i> දත්ත ආරක්ෂිතයි • අධ්‍යාපනික අරමුණු සඳහා පමණි
+    </p>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chatBox');
+    let history = [];
+    let isLoading = false;
+
+    function renderWelcome() {
+      chatBox.innerHTML = '';
+      appendMessage('model', 'ආයුබෝවන්! 🙏 මම **තරු කිරණ AI**. ඔබගේ උපන් දිනය, වේලාව සහ ස්ථානය කියන්න — කේන්දරය විශ්ලේෂණය කරන්නම්.\n\nඋදාහරණ:\n• මගේ ලග්නය මොකක්ද?\n• වෘත්තීය ජීවිතය කොහොමද?\n• හොඳ ගැළපීමක් තියෙනවද?');
+    }
+
+    function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+    function fmt(t){
+      return escapeHtml(t)
+        .replace(/\*\*(.+?)\*\*/g,'<span class="gold font-semibold">$1</span>')
+        .replace(/`([^`]+)`/g,'<code class="bg-black/40 px-1 rounded text-xs">$1</code>')
+        .replace(/\n/g,'<br>');
+    }
+
+    function appendMessage(role, text){
+      const wrap = document.createElement('div');
+      wrap.className = 'flex gap-2 ' + (role==='user' ? 'justify-end':'');
+      if (role==='user'){
+        wrap.innerHTML = `
+          <div class="msg-user rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">
+            <p class="text-sm text-gray-100">${fmt(text)}</p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-[#3f4460] flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-user text-gray-300 text-xs"></i>
+          </div>`;
+      } else {
+        wrap.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-robot text-black text-xs"></i>
+          </div>
+          <div class="msg-ai rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%]">
+            <p class="text-sm text-gray-200">${fmt(text)}</p>
+          </div>`;
+      }
+      chatBox.appendChild(wrap);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function showTyping(){
+      const el = document.createElement('div');
+      el.id='typing';
+      el.className='flex gap-2';
+      el.innerHTML=`
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#ffd966] to-[#ffb347] flex items-center justify-center flex-shrink-0">
+          <i class="fas fa-robot text-black text-xs"></i>
+        </div>
+        <div class="msg-ai rounded-2xl rounded-tl-sm px-4 py-3 flex gap-1.5 items-center">
+          <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+        </div>`;
+      chatBox.appendChild(el);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function hideTyping(){ document.getElementById('typing')?.remove(); }
+
+    function quickAsk(q){ document.getElementById('userInput').value=q; sendMessage(); }
+    function clearChat(){ history=[]; renderWelcome(); }
+
+    async function sendMessage(){
+      if (isLoading) return;
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage('user', text);
+      history.push({ role:'user', text });
+      input.value=''; input.style.height='auto';
+
+      isLoading=true;
+      const btn = document.getElementById('sendBtn');
+      btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>';
+      showTyping();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ messages: history })
+        });
+        const data = await res.json();
+        hideTyping();
+        if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+        appendMessage('model', data.reply);
+        history.push({ role:'model', text: data.reply });
+      } catch (err) {
+        hideTyping();
+        appendMessage('model', '❌ දෝෂයක්: ' + err.message + '\n\nනැවත උත්සාහ කරන්න.');
+      } finally {
+        isLoading=false;
+        btn.disabled=false;
+        btn.innerHTML='<i class="fas fa-paper-plane"></i><span class="hidden md:inline">යවන්න</span>';
+      }
+    }
+
+    const ta = document.getElementById('userInput');
+    ta.addEventListener('input', ()=>{ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,120)+'px'; });
+
+    renderWelcome();
+  </script>
+</body>
+</html>
